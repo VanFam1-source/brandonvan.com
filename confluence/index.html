@@ -38,9 +38,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .names i { font-style: normal; color: var(--dim); grid-column: 2; font-size: 16px; }
 .names time { color: var(--dim); font-size: 16px; }
 .names a:hover b, .names a:hover i { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: #fff; }
-.group { padding: 18px 0 0; }
-.group p { margin: 0; }
-.group p:first-child { color: var(--dim); font-size: 16px; }
 .day { margin: 26px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 16px; font-weight: 400; letter-spacing: 0; }
 .item { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 0 12px; padding: 12px 0; }
 .item > time { color: var(--dim); font-size: 16px; font-variant-numeric: tabular-nums; }
@@ -160,21 +157,15 @@ footer p { margin: 0 0 10px; max-width: 75ch; }
   function names() {
     const held = data.names.filter(n => n.status === 'held');
     const watch = data.names.filter(n => n.status === 'watching');
-    const lists = { held, watching: watch.filter(n => n.date), waiting: watch.filter(n => !n.date) };
+    const lists = { held, watching: watch };
     $('queue-note').textContent = `${held.length} held and ${watch.length} watched, each with the verdict of its latest full report.`;
-    $('tabs').replaceChildren(...[['held', 'Held'], ['watching', 'Watching'], ['waiting', 'Awaiting a report']].map(([id, label]) => {
+    $('tabs').replaceChildren(...[['held', 'Held'], ['watching', 'Watching']].map(([id, label]) => {
       const b = el('button', '', `${label} ${lists[id].length}`);
       b.type = 'button'; b.id = 'tab-' + id;
       b.setAttribute('aria-pressed', id === tab);
       b.onclick = () => { tab = id; names(); $('tab-' + id).focus(); };
       return b;
     }));
-    if (tab === 'waiting') {
-      const themes = [...new Set(lists.waiting.map(n => n.theme))];
-      $('names').replaceChildren(...themes.map(t => el('div', 'group', el('p', '', t),
-        el('p', '', lists.waiting.filter(n => n.theme === t).map(n => n.name).join(', ')))));
-      return;
-    }
     const rows = [...lists[tab]].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     $('names').replaceChildren(el('ul', 'names', ...rows.map(n => {
       const box = el(n.report ? 'a' : 'div', '', el('b', '', n.ticker), el('span', '', n.name),

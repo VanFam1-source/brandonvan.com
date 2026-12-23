@@ -1,12 +1,11 @@
 {
- "updated": "2026-12-23T12:01:51-06:00",
+ "updated": "2026-12-23T13:13:43-06:00",
  "heldAsOf": "2026-12-23",
  "names": [
   {
    "ticker": "MU",
    "name": "Micron",
    "status": "held",
-   "theme": "",
    "date": "2026-10-21",
    "verdict": "Momentum, now contested"
   },
@@ -14,21 +13,18 @@
    "ticker": "RKLB",
    "name": "Rocket Lab",
    "status": "held",
-   "theme": "",
    "date": "2026-09-06",
    "verdict": "Thesis broken, reassess"
   },
   {
    "ticker": "MITK",
    "name": "Mitek Systems",
-   "status": "held",
-   "theme": ""
+   "status": "held"
   },
   {
    "ticker": "BDC",
    "name": "Belden",
    "status": "held",
-   "theme": "",
    "date": "2026-10-30",
    "verdict": "Early, not yet"
   },
@@ -36,27 +32,23 @@
    "ticker": "RMBS",
    "name": "Rambus",
    "status": "held",
-   "theme": "",
    "date": "2026-12-03",
    "verdict": "Early, not yet"
   },
   {
    "ticker": "ADTN",
    "name": "Adtran",
-   "status": "held",
-   "theme": ""
+   "status": "held"
   },
   {
    "ticker": "ALNT",
    "name": "Allient",
-   "status": "held",
-   "theme": "Edge AI and robotics"
+   "status": "held"
   },
   {
    "ticker": "AKAM",
    "name": "Akamai",
    "status": "held",
-   "theme": "Cybersecurity",
    "date": "2026-12-20",
    "verdict": "Momentum, not investment",
    "report": "akam-2026-12-20"
@@ -65,7 +57,6 @@
    "ticker": "NOK",
    "name": "Nokia",
    "status": "held",
-   "theme": "",
    "date": "2026-12-20",
    "verdict": "Early, not yet",
    "report": "nok-2026-12-20"
@@ -74,7 +65,6 @@
    "ticker": "QCOM",
    "name": "Qualcomm",
    "status": "held",
-   "theme": "Semiconductors",
    "date": "2026-12-20",
    "verdict": "Early, not yet",
    "report": "qcom-2026-12-20"
@@ -83,7 +73,6 @@
    "ticker": "VIAV",
    "name": "Viavi Solutions",
    "status": "held",
-   "theme": "",
    "date": "2026-09-23",
    "verdict": "Not yet"
   },
@@ -91,362 +80,85 @@
    "ticker": "NXPI",
    "name": "NXP",
    "status": "held",
-   "theme": "",
    "date": "2026-12-09",
    "verdict": "Early, not yet",
    "report": "nxpi-2026-12-09"
   },
   {
-   "ticker": "NTCT",
-   "name": "NetScout",
-   "status": "watching",
-   "theme": "Cybersecurity",
-   "date": "2026-08-10",
-   "verdict": "Momentum broken"
-  },
-  {
-   "ticker": "QLYS",
-   "name": "Qualys",
-   "status": "watching",
-   "theme": "Cybersecurity",
-   "date": "2026-08-26",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "FFIV",
-   "name": "F5",
-   "status": "watching",
-   "theme": "Cybersecurity"
-  },
-  {
-   "ticker": "S",
-   "name": "SentinelOne",
-   "status": "watching",
-   "theme": "Cybersecurity",
-   "date": "2026-08-03",
-   "verdict": "Momentum, no valuation edge"
-  },
-  {
-   "ticker": "RPD",
-   "name": "Rapid7",
-   "status": "watching",
-   "theme": "Cybersecurity",
-   "date": "2026-08-26",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "GEN",
-   "name": "Gen Digital",
-   "status": "watching",
-   "theme": "Cybersecurity"
-  },
-  {
-   "ticker": "AMBA",
-   "name": "Ambarella",
-   "status": "watching",
-   "theme": "Edge AI and robotics"
-  },
-  {
-   "ticker": "ZBRA",
-   "name": "Zebra Technologies",
-   "status": "watching",
-   "theme": "Edge AI and robotics"
-  },
-  {
-   "ticker": "LTRX",
-   "name": "Lantronix",
-   "status": "watching",
-   "theme": "Edge AI and robotics",
-   "date": "2026-08-05",
-   "verdict": "Momentum, not yet investment"
-  },
-  {
-   "ticker": "VC",
-   "name": "Visteon",
-   "status": "watching",
-   "theme": "Edge AI and robotics"
-  },
-  {
    "ticker": "CTS",
    "name": "CTS",
    "status": "watching",
-   "theme": "Edge AI and robotics",
    "date": "2026-12-06",
    "verdict": "No lens positive"
   },
   {
-   "ticker": "AIOT",
-   "name": "Powerfleet",
-   "status": "watching",
-   "theme": "Edge AI and robotics",
-   "date": "2026-08-02",
-   "verdict": "Early, not yet"
-  },
-  {
-   "ticker": "CRNC",
-   "name": "Cerence",
-   "status": "watching",
-   "theme": "Edge AI and robotics",
-   "date": "2026-07-06",
-   "verdict": "Coiling, no confirmed edge"
-  },
-  {
-   "ticker": "RRX",
-   "name": "Regal Rexnord",
-   "status": "watching",
-   "theme": "Edge AI and robotics"
-  },
-  {
-   "ticker": "NOVT",
-   "name": "Novanta",
-   "status": "watching",
-   "theme": "Edge AI and robotics"
-  },
-  {
-   "ticker": "GXO",
-   "name": "GXO Logistics",
-   "status": "watching",
-   "theme": "Edge AI and robotics",
-   "date": "2026-11-13",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "FIVN",
-   "name": "Five9",
-   "status": "watching",
-   "theme": "Agentic AI and data",
-   "date": "2026-07-08",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "AMPL",
-   "name": "Amplitude",
-   "status": "watching",
-   "theme": "Agentic AI and data",
-   "date": "2026-11-05",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "GDYN",
-   "name": "Grid Dynamics",
-   "status": "watching",
-   "theme": "Agentic AI and data"
-  },
-  {
-   "ticker": "CXDO",
-   "name": "Crexendo",
-   "status": "watching",
-   "theme": "Agentic AI and data"
-  },
-  {
-   "ticker": "TDC",
-   "name": "Teradata",
-   "status": "watching",
-   "theme": "Agentic AI and data",
-   "date": "2026-08-04",
-   "verdict": "Bearish to neutral"
-  },
-  {
-   "ticker": "BOX",
-   "name": "Box",
-   "status": "watching",
-   "theme": "Agentic AI and data",
-   "date": "2026-10-25",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "AVPT",
-   "name": "AvePoint",
-   "status": "watching",
-   "theme": "Agentic AI and data",
-   "date": "2026-07-31",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "ESTC",
-   "name": "Elastic",
-   "status": "watching",
-   "theme": "Agentic AI and data"
-  },
-  {
-   "ticker": "WLY",
-   "name": "Wiley",
-   "status": "watching",
-   "theme": "Agentic AI and data"
-  },
-  {
-   "ticker": "KVYO",
-   "name": "Klaviyo",
-   "status": "watching",
-   "theme": "Agentic AI and data",
-   "date": "2026-11-05",
-   "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "PATH",
-   "name": "UiPath",
-   "status": "watching",
-   "theme": "Agentic AI and data",
-   "date": "2026-08-23",
-   "verdict": "Momentum, not investment"
-  },
-  {
    "ticker": "ADEA",
    "name": "Adeia",
-   "status": "watching",
-   "theme": "Semiconductors"
+   "status": "watching"
   },
   {
-   "ticker": "TTMI",
-   "name": "TTM Technologies",
+   "ticker": "SWBI",
+   "name": "Smith & Wesson",
    "status": "watching",
-   "theme": "Semiconductors"
+   "date": "2026-12-16",
+   "verdict": "Momentum, not investment",
+   "report": "swbi-2026-12-16"
   },
   {
-   "ticker": "GFS",
-   "name": "GlobalFoundries",
+   "ticker": "SILC",
+   "name": "Silicom",
    "status": "watching",
-   "theme": "Semiconductors",
-   "date": "2026-10-15",
-   "verdict": "Early, not yet"
-  },
-  {
-   "ticker": "AEIS",
-   "name": "Advanced Energy",
-   "status": "watching",
-   "theme": "Semiconductors"
-  },
-  {
-   "ticker": "FORM",
-   "name": "FormFactor",
-   "status": "watching",
-   "theme": "Semiconductors",
-   "date": "2026-09-30",
+   "date": "2026-12-06",
    "verdict": "Momentum, not investment"
   },
   {
-   "ticker": "SMTC",
-   "name": "Semtech",
-   "status": "watching",
-   "theme": "Semiconductors"
+   "ticker": "BFLY",
+   "name": "Butterfly Network",
+   "status": "watching"
   },
   {
-   "ticker": "PENG",
-   "name": "Penguin Solutions",
+   "ticker": "AMKR",
+   "name": "Amkor Technology",
    "status": "watching",
-   "theme": "Semiconductors",
-   "date": "2026-10-15",
-   "verdict": "Distribution risk"
-  },
-  {
-   "ticker": "FN",
-   "name": "Fabrinet",
-   "status": "watching",
-   "theme": "Semiconductors"
-  },
-  {
-   "ticker": "TLN",
-   "name": "Talen Energy",
-   "status": "watching",
-   "theme": "Power infrastructure"
-  },
-  {
-   "ticker": "TEL",
-   "name": "TE Connectivity",
-   "status": "watching",
-   "theme": "Power infrastructure"
-  },
-  {
-   "ticker": "NVT",
-   "name": "nVent Electric",
-   "status": "watching",
-   "theme": "Power infrastructure",
-   "date": "2026-08-03",
+   "date": "2026-09-22",
    "verdict": "Momentum, not investment"
   },
   {
-   "ticker": "FLNC",
-   "name": "Fluence Energy",
+   "ticker": "STM",
+   "name": "STMicroelectronics",
    "status": "watching",
-   "theme": "Power infrastructure",
-   "date": "2026-11-27",
-   "verdict": "Value-trap risk"
+   "date": "2026-12-09",
+   "verdict": "Early, not yet",
+   "report": "stm-2026-12-09"
   },
   {
-   "ticker": "ELVA",
-   "name": "Electrovaya",
+   "ticker": "NVDA",
+   "name": "Nvidia",
    "status": "watching",
-   "theme": "Power infrastructure"
+   "date": "2026-08-15",
+   "verdict": "Momentum, not investment"
   },
   {
-   "ticker": "POWL",
-   "name": "Powell Industries",
+   "ticker": "MCHP",
+   "name": "Microchip Technology",
    "status": "watching",
-   "theme": "Power infrastructure"
+   "date": "2026-12-09",
+   "verdict": "Early, not yet",
+   "report": "mchp-2026-12-09"
   },
   {
-   "ticker": "BELFB",
-   "name": "Bel Fuse",
+   "ticker": "CXT",
+   "name": "Crane NXT",
    "status": "watching",
-   "theme": "Power infrastructure"
-  },
-  {
-   "ticker": "PLPC",
-   "name": "Preformed Line Products",
-   "status": "watching",
-   "theme": "Power infrastructure"
-  },
-  {
-   "ticker": "AMSC",
-   "name": "American Superconductor",
-   "status": "watching",
-   "theme": "Power infrastructure"
-  },
-  {
-   "ticker": "AVAV",
-   "name": "AeroVironment",
-   "status": "watching",
-   "theme": "Defense"
-  },
-  {
-   "ticker": "TDY",
-   "name": "Teledyne",
-   "status": "watching",
-   "theme": "Defense"
-  },
-  {
-   "ticker": "LDOS",
-   "name": "Leidos",
-   "status": "watching",
-   "theme": "Defense",
-   "date": "2026-10-30",
+   "date": "2026-11-30",
    "verdict": "Early, not yet"
   },
   {
-   "ticker": "DRS",
-   "name": "Leonardo DRS",
+   "ticker": "AVGO",
+   "name": "Broadcom",
    "status": "watching",
-   "theme": "Defense"
-  },
-  {
-   "ticker": "HII",
-   "name": "HII",
-   "status": "watching",
-   "theme": "Defense"
-  },
-  {
-   "ticker": "LHX",
-   "name": "L3Harris",
-   "status": "watching",
-   "theme": "Defense"
-  },
-  {
-   "ticker": "KTOS",
-   "name": "Kratos",
-   "status": "watching",
-   "theme": "Defense",
-   "date": "2026-07-22",
-   "verdict": "Not yet"
+   "date": "2026-11-09",
+   "verdict": "Early, not yet"
   }
  ],
  "feed": [
@@ -604,7 +316,7 @@
     },
     {
      "head": "Cybersecurity, up",
-     "why": "Every name on the watch list in the group was up at noon, after a broker restarted coverage with buy ratings. Cuts the other way: a broker note is a thin catalyst for a group already up this much.",
+     "why": "Every name the system scans in the group was up at noon, after a broker restarted coverage with buy ratings. Cuts the other way: a broker note is a thin catalyst for a group already up this much.",
      "ask": [
       "Which of the ten names overlap the watch list?",
       "Is Rapid7's volume short covering or accumulation?"
