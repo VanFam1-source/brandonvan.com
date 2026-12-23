@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:13:43-06:00",
+ "updated": "2026-12-23T13:20:57-06:00",
  "heldAsOf": "2026-12-23",
  "names": [
   {
@@ -83,6 +83,21 @@
    "date": "2026-12-09",
    "verdict": "Early, not yet",
    "report": "nxpi-2026-12-09"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic",
+   "status": "held"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "SpaceX",
+   "status": "held"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "status": "held"
   },
   {
    "ticker": "CTS",
