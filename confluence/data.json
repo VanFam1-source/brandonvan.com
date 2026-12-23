@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:20:57-06:00",
+ "updated": "2026-12-23T17:13:16-06:00",
  "heldAsOf": "2026-12-23",
  "names": [
   {
@@ -19,7 +19,10 @@
   {
    "ticker": "MITK",
    "name": "Mitek Systems",
-   "status": "held"
+   "status": "held",
+   "date": "2026-12-23",
+   "verdict": "Early, not yet",
+   "report": "mitk-2026-12-23"
   },
   {
    "ticker": "BDC",
@@ -38,12 +41,18 @@
   {
    "ticker": "ADTN",
    "name": "Adtran",
-   "status": "held"
+   "status": "held",
+   "date": "2026-12-23",
+   "verdict": "Early, not yet",
+   "report": "adtn-2026-12-23"
   },
   {
    "ticker": "ALNT",
    "name": "Allient",
-   "status": "held"
+   "status": "held",
+   "date": "2026-12-23",
+   "verdict": "Not yet",
+   "report": "alnt-2026-12-23"
   },
   {
    "ticker": "AKAM",
@@ -81,8 +90,7 @@
    "name": "NXP",
    "status": "held",
    "date": "2026-12-09",
-   "verdict": "Early, not yet",
-   "report": "nxpi-2026-12-09"
+   "verdict": "Early, not yet"
   },
   {
    "ticker": "ANT",
@@ -158,8 +166,7 @@
    "name": "Microchip Technology",
    "status": "watching",
    "date": "2026-12-09",
-   "verdict": "Early, not yet",
-   "report": "mchp-2026-12-09"
+   "verdict": "Early, not yet"
   },
   {
    "ticker": "CXT",
@@ -177,6 +184,72 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-23T16:58:00-06:00",
+   "kind": "heyboss",
+   "title": "3 things worth your attention today",
+   "market": "Most groups rose all day, a rebound from Tuesday's selloff over the chip export bill and a credit downgrade of Nvidia. Metals and uranium led from open to close; robotics and software trailed.",
+   "items": [
+    {
+     "head": "$VIAV, down, held, with $ADTN, held",
+     "why": "Optical names sold off Tuesday with the chip news. Today the group bounced and Adtran led it, closing at its high, while Viavi barely moved. No company news either day. My inference: the market sees Viavi as the weakest optical name. Cuts the other way: volume was light.",
+     "ask": [
+      "Why does Viavi lag its optical peers?",
+      "Does Adtran's run with the big cloud customers survive the chip curbs?"
+     ]
+    },
+    {
+     "head": "Rare earths, up then reversed: $USAR, $MP, $UUUU and $ALM",
+     "why": "China floated a rare-earth export ban in answer to the chip bill, and the group jumped. Most of it unwound by the close, and it fell again after hours when the Treasury Secretary extended the trade truce with China to July. Energy Fuels held its gain; uranium rides the power theme too.",
+     "ask": [
+      "Does a longer truce end the scarcity trade?",
+      "Is $UUUU moving on uranium demand, or on spillover?"
+     ]
+    },
+    {
+     "head": "Agentic AI names, down, touching $MITK, held",
+     "why": "Nearly every name in the theme fell on an up day, with weak closes and nothing company-specific. My inference: small software is absorbing Anthropic's launch, along with hot inflation data and talk of a January rate hike. Cuts the other way: volume was light.",
+     "ask": [
+      "Is this a rotation out of small software, or fear of AI replacing it again?",
+      "Which of these names have real revenue from AI agents?"
+     ]
+    }
+   ],
+   "passed": "$ANT, up, cause known. $TLN, $FLNC, $NVT and $POWL, power names up on a blackout warning from the grid operator."
+  },
+  {
+   "at": "2026-12-23T16:40:00-06:00",
+   "kind": "line",
+   "source": "Close strength",
+   "text": "No name on the list met the bar for a strong or weak close."
+  },
+  {
+   "at": "2026-12-23T16:30:00-06:00",
+   "kind": "line",
+   "source": "Trend scan",
+   "text": "Flagged for a closer look: $TOP, $ANT, $UUUU, $CRWV and $WULF."
+  },
+  {
+   "at": "2026-12-23T13:05:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Mitek Systems finished. Early, not yet.",
+   "report": "mitk-2026-12-23"
+  },
+  {
+   "at": "2026-12-23T13:05:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Allient finished. Not yet.",
+   "report": "alnt-2026-12-23"
+  },
+  {
+   "at": "2026-12-23T13:04:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Adtran finished. Early, not yet.",
+   "report": "adtn-2026-12-23"
+  },
   {
    "at": "2026-12-23T12:00:00-06:00",
    "kind": "line",
@@ -416,6 +489,108 @@
   }
  ],
  "reports": [
+  {
+   "id": "mitk-2026-12-23",
+   "ticker": "MITK",
+   "name": "Mitek Systems",
+   "date": "2026-12-23",
+   "verdict": "Early, not yet",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "No signal",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Neutral",
+     "sign": 0
+    }
+   ],
+   "bull": "Free cash flow is strong, the debt is paid off, and the fraud and identity subscriptions are guided to keep growing at a healthy pace.",
+   "bear": "Management guided to slower growth and thinner margins next year, check verification is in long-term decline, and volume has favored the down days.",
+   "split": "Value against cash. Every scenario the value model builds lands below the price, while cash flow and analysts see more. The question is whether last year's returns are a base or a peak.",
+   "settles": "The February 4 report, for operating income and free cash flow in an investment year. Then subscription growth against last year's one-time surge in age checks."
+  },
+  {
+   "id": "alnt-2026-12-23",
+   "ticker": "ALNT",
+   "name": "Allient",
+   "date": "2026-12-23",
+   "verdict": "Not yet",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Markdown",
+     "sign": -1
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Tailwind",
+     "sign": 1
+    }
+   ],
+   "bull": "The best quarter in the company's history: orders far ahead of shipments, a growing backlog, and rising demand from data centers and defense.",
+   "bear": "Management put the margin jump mostly down to product mix, cash flow went the wrong way, and the price needs years of very fast profit growth.",
+   "split": "The business is at records while sellers still meet each rally. Either the market expects orders and margins to cool, or it marked down a good company along with the AI names.",
+   "settles": "The fourth-quarter report, expected around March 4 and not yet confirmed: operating margin, orders against shipments, and cash from operations."
+  },
+  {
+   "id": "adtn-2026-12-23",
+   "ticker": "ADTN",
+   "name": "Adtran",
+   "date": "2026-12-23",
+   "verdict": "Early, not yet",
+   "confidence": "Low",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Accumulating",
+     "sign": 1
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Headwind",
+     "sign": -1
+    }
+   ],
+   "bull": "Heavy buying showed up at the November low, the chief executive and finance chief bought shares in the open market, and optical demand from cloud customers is growing.",
+   "bear": "Trailing operating profit is about zero, debt and a minority stake in its German unit rank ahead of common shareholders, and parts shortages are expected to last through 2027.",
+   "split": "Tape against Value. The tape says informed buyers absorbed the November panic. Value says the price already needs more than management's own margin target.",
+   "settles": "The February 24 report: operating margin against guidance, cash flow and borrowing. The solvency screen flagged, which caps confidence at low."
+  },
   {
    "id": "celh-2026-12-22",
    "ticker": "CELH",
@@ -660,111 +835,6 @@
    "bear": "The stock is in a volume-backed decline, and its value still assumes profits near the last cycle's peak.",
    "split": "The order book against the price. Bookings, backlog and guidance all improved in October, and the stock kept falling.",
    "settles": "The January 28 report, when management has promised a 2027 data center figure."
-  },
-  {
-   "id": "mchp-2026-12-09",
-   "ticker": "MCHP",
-   "name": "Microchip Technology",
-   "date": "2026-12-09",
-   "verdict": "Early, not yet",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Markdown",
-     "sign": -1
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Demanding",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Neutral",
-     "sign": 0
-    }
-   ],
-   "bull": "Revenue grew 42% over the year, margins are recovering quickly, and the data center unit is being prepared for its own listing.",
-   "bear": "The stock sold off hard on the day it reported those numbers and remains in a long decline.",
-   "split": "The best operating numbers in three years against a stock that was sold the day they came out.",
-   "settles": "The February 4 report and the guide for the March quarter.",
-   "facts": [
-    "42%"
-   ]
-  },
-  {
-   "id": "nxpi-2026-12-09",
-   "ticker": "NXPI",
-   "name": "NXP Semiconductors",
-   "date": "2026-12-09",
-   "verdict": "Early, not yet",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "No signal",
-     "sign": 0
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "Every market except mobile is growing at double digits, lead times are stretching, and management expects margins to widen in 2027.",
-   "bear": "The model says the price needs profit growth well beyond what management or analysts describe, and the chart has not confirmed the move.",
-   "split": "Value against theme. The report adds a caution about itself: the value verdict says more about the discount rate than about NXP.",
-   "settles": "The first-quarter guide on February 1, then the long-term model at Investor Day on March 3."
-  },
-  {
-   "id": "akam-2026-12-08",
-   "ticker": "AKAM",
-   "name": "Akamai",
-   "date": "2026-12-08",
-   "verdict": "Momentum, not investment",
-   "confidence": "Low",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Accumulating",
-     "sign": 1
-    },
-    {
-     "lens": "Chart",
-     "state": "Bullish",
-     "sign": 1
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "Signed cloud commitments are real, growth is guided, and volume confirmed the turn off the lows.",
-   "bear": "On trailing numbers the value case got worse since October, because spending arrived before the revenue it is meant to earn.",
-   "split": "Value against everything else. Two lenses had flipped positive since the October report. Value had not.",
-   "settles": "The February 18 report. The system ran Akamai again twelve days later, after the breakout."
   }
  ]
 }
