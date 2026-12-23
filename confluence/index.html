@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Confluence</title>
+<meta name="claude:search" content="A black site with white text for a stock research system called Confluence. It shows names held and watched with their latest report, a running feed of the system's daily messages and scans, and the last ten full reports as a blue, gray and orange grid of four lenses that open to read. Similar to a research desk's public log.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Confluence reads a stock four ways and reports where the readings disagree.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --dim: #9a9a9a; --line: #2b2b2b; --for: #3f96e8; --against: #e8743a; --even: #333; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #000; color: #fff; font: 400 17px/1.5 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+main { max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 56px) 72px; }
+.home { display: inline-block; padding: 10px 0; color: var(--dim); text-decoration: none; }
+.home:hover { color: #fff; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; padding: clamp(32px, 8vh, 88px) 0 clamp(40px, 7vh, 72px); }
+h1 { margin: 0 0 0 -.05em; font-size: clamp(52px, 10vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -.045em; }
+header p { margin: 20px 0 0; max-width: 34em; font-size: 20px; line-height: 1.4; }
+.next { margin: 0; text-align: right; color: var(--dim); }
+.next strong { display: block; color: #fff; font-size: 40px; line-height: 1.15; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
+.note { margin: 6px 0 0; color: var(--dim); font-size: 16px; }
+.top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; }
+button { font: inherit; background: none; border: 0; color: var(--dim); padding: 0; min-height: 44px; cursor: pointer; text-align: left; }
+button:hover, button[aria-pressed=true] { color: #fff; }
+button[aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 14px 0 6px; }
+ul { list-style: none; margin: 0; padding: 0; }
+.names { border-top: 1px solid var(--line); }
+.names li { border-bottom: 1px solid var(--line); }
+.names li > * { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 0 12px; padding: 11px 0; text-decoration: none; }
+.names b, .rep b { font-weight: 500; }
+.names i { font-style: normal; color: var(--dim); grid-column: 2; font-size: 16px; }
+.names time { color: var(--dim); font-size: 16px; }
+.names a:hover b, .names a:hover i { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: #fff; }
+.group { padding: 18px 0 0; }
+.group p { margin: 0; }
+.group p:first-child { color: var(--dim); font-size: 16px; }
+.day { margin: 26px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 16px; font-weight: 400; letter-spacing: 0; }
+.item { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 0 12px; padding: 12px 0; }
+.item > time { color: var(--dim); font-size: 16px; font-variant-numeric: tabular-nums; }
+.item p { margin: 0; }
+.line .src { color: var(--dim); }
+.boss { background: #fff; color: #000; border-radius: 4px 18px 18px 18px; }
+.boss :focus-visible, .boss summary:focus-visible { outline-color: #000; outline-offset: -5px; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.boss summary { padding: 14px 18px; font-weight: 500; }
+.boss summary::after, .rep summary::after { content: "+"; float: right; font-weight: 400; }
+.boss [open] > summary::after, .boss details[open] > summary::after { content: "\2212"; }
+.boss .body { padding: 0 18px 18px; font-size: 16px; }
+.boss h4 { margin: 16px 0 2px; font-size: 16px; font-weight: 500; }
+.boss li { padding-left: 16px; text-indent: -16px; color: #555; }
+.boss li::before { content: "? "; display: inline-block; width: 16px; text-indent: 0; }
+.boss .passed { margin-top: 16px; padding-top: 12px; border-top: 1px solid #ccc; color: #555; }
+.reports { margin-top: 96px; }
+.heads, .rep summary { display: grid; grid-template-columns: minmax(0, 2.6fr) repeat(4, minmax(0, 1fr)) 24px; gap: 0 14px; align-items: center; }
+.heads { margin-top: 28px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--dim); font-size: 16px; }
+.rep { border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.rep summary { padding: 8px 0; }
+.rep summary::after { text-align: right; font-size: 20px; float: none; }
+.rep[open] summary::after { content: "\2212"; }
+.rep summary small { display: block; color: var(--dim); font-size: 16px; }
+.rep summary:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.lens { align-self: stretch; display: flex; align-items: center; min-height: 52px; padding: 4px 12px; border-radius: 3px; font-size: 16px; line-height: 1.2; }
+.lens span { display: none; }
+.pos { background: var(--for); color: #000; }
+.mid { background: var(--even); }
+.neg { background: var(--against); color: #000; }
+.key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.key .lens { min-height: 32px; }
+.text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 48px; padding: 14px 0 32px; }
+.text h3 { margin: 0; font-size: 16px; font-weight: 400; color: var(--dim); }
+.text .f::before, .text .a::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 2px; background: var(--for); }
+.text .a::before { background: var(--against); }
+.text p { margin: 2px 0 0; max-width: 62ch; }
+footer { margin-top: 72px; color: var(--dim); font-size: 16px; }
+footer p { margin: 0 0 10px; max-width: 75ch; }
+@media (max-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+  header { grid-template-columns: minmax(0, 1fr); }
+  .next { text-align: left; }
+}
+@media (max-width: 640px) {
+  .heads { display: none; }
+  .rep summary { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; padding: 14px 0; position: relative; }
+  .rep summary > div:first-child { grid-column: 1 / -1; padding-right: 28px; }
+  .rep summary::after { position: absolute; right: 0; top: 12px; }
+  .rep .lens { flex-direction: column; align-items: flex-start; justify-content: center; padding: 6px 5px; font-size: 13px; letter-spacing: -.03em; }
+  .rep .lens span { display: block; opacity: .85; }
+  .reports .key { margin-bottom: 20px; }
+  .text { grid-template-columns: minmax(0, 1fr); }
+  .item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="https://brandonvan.com">Brandon Van</a>
+<header>
+<div>
+<h1>Confluence</h1>
+<p>A research system that reads a stock four ways, on its volume, its chart, its value and its theme, then reports where the readings disagree.</p>
+</div>
+<p class="next" id="next" hidden><span id="next-name"></span><strong id="next-in"></strong><span id="next-at"></span></p>
+</header>
+
+<div class="top">
+<section aria-labelledby="h-queue">
+<h2 id="h-queue">Queue</h2>
+<p class="note" id="queue-note">Loading the latest names.</p>
+<div class="tabs" id="tabs"></div>
+<div id="names"></div>
+</section>
+
+<section aria-labelledby="h-feed">
+<h2 id="h-feed">Hey Boss</h2>
+<p class="note">The system's own running log, and the message it sends to Telegram after each close.</p>
+<div id="feed"></div>
+<button type="button" id="more" hidden>Show earlier days</button>
+</section>
+</div>
+
+<section class="reports" aria-labelledby="h-reports">
+<h2 id="h-reports">Last 10 full reports</h2>
+<p class="note" id="reports-note"></p>
+<div class="key" aria-label="Key"><span class="lens pos">In favor</span><span class="lens mid">Neutral</span><span class="lens neg">Against</span></div>
+<div class="heads" aria-hidden="true"><span>Name and verdict</span><span>Tape</span><span>Chart</span><span>Value</span><span>Theme</span></div>
+<div id="reports"></div>
+</section>
+
+<footer>
+<p>These are public editions. Prices, price levels and position sizes are removed, and reports are condensed from the full versions.</p>
+<p>Research notes from a personal project, not investment advice. Brandon owns the names marked held. The list may leave some holdings out.</p>
+<p id="updated"></p>
+</footer>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const TZ = 'America/Chicago';
+  // Everything from data.json goes in as text, never as markup.
+  const el = (tag, cls, ...kids) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    n.append(...kids.filter(k => k != null && k !== ''));
+    return n;
+  };
+  const fmt = (d, o) => new Intl.DateTimeFormat('en-US', o).format(d);
+  const day = s => fmt(new Date(s + 'T12:00:00Z'), { timeZone: 'UTC', month: 'short', day: 'numeric' });
+  const clock = d => fmt(d, { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+  const longDay = d => fmt(d, { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' });
+  let data, tab = 'held', allDays = false;
+
+  function names() {
+    const held = data.names.filter(n => n.status === 'held');
+    const watch = data.names.filter(n => n.status === 'watching');
+    const lists = { held, watching: watch.filter(n => n.date), waiting: watch.filter(n => !n.date) };
+    $('queue-note').textContent = `${held.length} held and ${watch.length} watched, each with the verdict of its latest full report.`;
+    $('tabs').replaceChildren(...[['held', 'Held'], ['watching', 'Watching'], ['waiting', 'Awaiting a report']].map(([id, label]) => {
+      const b = el('button', '', `${label} ${lists[id].length}`);
+      b.type = 'button'; b.id = 'tab-' + id;
+      b.setAttribute('aria-pressed', id === tab);
+      b.onclick = () => { tab = id; names(); $('tab-' + id).focus(); };
+      return b;
+    }));
+    if (tab === 'waiting') {
+      const themes = [...new Set(lists.waiting.map(n => n.theme))];
+      $('names').replaceChildren(...themes.map(t => el('div', 'group', el('p', '', t),
+        el('p', '', lists.waiting.filter(n => n.theme === t).map(n => n.name).join(', ')))));
+      return;
+    }
+    const rows = [...lists[tab]].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    $('names').replaceChildren(el('ul', 'names', ...rows.map(n => {
+      const box = el(n.report ? 'a' : 'div', '', el('b', '', n.ticker), el('span', '', n.name),
+        el('time', '', n.date ? day(n.date) : ''), el('i', '', n.verdict || 'No full report yet'));
+      if (n.report) box.href = '#' + n.report;
+      return el('li', '', box);
+    })));
+  }
+
+  function entry(f, open) {
+    const at = new Date(f.at);
+    const time = el('time', '', clock(at));
+    time.dateTime = f.at;
+    if (f.kind === 'line') {
+      const p = el('p', '', el('span', 'src', f.source + '. '), f.text);
+      if (f.report) { const a = el('a', '', 'Read it'); a.href = '#' + f.report; p.append(' ', a); }
+      return el('div', 'item line', time, p);
+    }
+    const d = el('details', '', el('summary', '', `Hey Boss, ${f.title}.`));
+    d.open = open;
+    d.dataset.at = f.at;
+    d.append(el('div', 'body', el('p', '', f.market), ...f.items.flatMap(i => [
+      el('h4', '', i.head), el('p', '', i.why), el('ul', '', ...i.ask.map(q => el('li', '', q)))]),
+      f.passed && el('p', 'passed', 'Passed on: ' + f.passed)));
+    return el('div', 'item', time, el('div', 'boss', d));
+  }
+
+  function feed() {
+    const was = new Map([...document.querySelectorAll('.boss details')].map(d => [d.dataset.at, d.open]));
+    const list = [...data.feed].sort((a, b) => new Date(b.at) - new Date(a.at));
+    const newest = list.find(f => f.kind === 'heyboss');
+    const days = new Map();
+    for (const f of list) {
+      const k = longDay(new Date(f.at));
+      days.set(k, [...(days.get(k) || []), f]);
+    }
+    const shown = [...days].slice(0, allDays ? undefined : 2);
+    $('feed').replaceChildren(...shown.flatMap(([k, items]) => [el('h3', 'day', k),
+      ...items.map(f => entry(f, was.get(f.at) ?? f === newest))]));
+    $('more').hidden = allDays || days.size <= 2;
+  }
+
+  function reports() {
+    const open = new Set([...document.querySelectorAll('.rep[open]')].map(r => r.id));
+    const list = data.reports.slice(0, 10);
+    const against = list.filter(r => r.lenses.some(l => l.lens === 'Value' && l.sign < 0)).length;
+    $('reports-note').textContent = `Value objected in ${against} of them. Open one to read both sides.`;
+    $('reports').replaceChildren(...list.map(r => {
+      const d = el('details', 'rep', el('summary', '',
+        el('div', '', el('b', '', r.name), el('small', '', `${r.verdict}, ${day(r.date)}`)),
+        ...r.lenses.map(l => el('div', 'lens ' + (l.sign > 0 ? 'pos' : l.sign < 0 ? 'neg' : 'mid'), el('span', '', l.lens), l.state))),
+        el('div', 'text', ...[['For', r.bull, 'f'], ['Against', r.bear, 'a'], ['Where the lenses split', r.split],
+          ['What settles it', r.settles], ['Confidence', r.confidence]].map(([h, t, c]) => el('div', '', el('h3', c, h), el('p', '', t)))));
+      d.id = r.id;
+      d.open = open.has(r.id);
+      return d;
+    }));
+  }
+
+  // Weekday run times on the Mac that runs the system, US Central. Market holidays are skipped.
+  const RUNS = [['Opening read', 9, 0], ['Midday themes', 12, 0], ['Trend scan', 16, 30], ['Close strength', 16, 40], ['Hey Boss', 16, 55]];
+  const CLOSED = new Set(['2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24']);
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+  // Wall-clock Central time, held as if it were UTC so the arithmetic is plain.
+  const central = d => { const p = {}; for (const x of parts.formatToParts(d)) p[x.type] = +x.value; return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); };
+  function tick() {
+    const now = central(new Date()), d0 = new Date(now);
+    for (let i = 0; i < 10; i++) {
+      const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate() + i));
+      if (d.getUTCDay() % 6 === 0 || CLOSED.has(d.toISOString().slice(0, 10))) continue;
+      const run = RUNS.find(r => d.getTime() + (r[1] * 60 + r[2]) * 6e4 > now);
+      if (!run) continue;
+      const at = d.getTime() + (run[1] * 60 + run[2]) * 6e4, s = Math.floor((at - now) / 1000);
+      const two = n => String(n).padStart(2, '0');
+      $('next-name').textContent = `${run[0]} runs in`;
+      $('next-in').textContent = `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+      $('next-at').textContent = fmt(new Date(at), { timeZone: 'UTC', weekday: 'long', hour: 'numeric', minute: '2-digit' }) + ' Central';
+      $('next').hidden = false;
+      break;
+    }
+    setTimeout(tick, 1000 - Date.now() % 1000);
+  }
+
+  function jump() {
+    const r = location.hash && document.getElementById(location.hash.slice(1));
+    if (r && r.classList.contains('rep')) { r.open = true; r.scrollIntoView(); }
+  }
+
+  async function load() {
+    try {
+      const res = await fetch('data.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      const next = await res.json();
+      const first = !data;
+      if (first || next.updated !== data.updated) {
+        data = next;
+        names(); feed(); reports();
+        const u = new Date(data.updated);
+        $('updated').textContent = `Updated ${longDay(u)} at ${clock(u)} Central. Holdings as of ${day(data.heldAsOf)}.`;
+        if (first) jump();
+      }
+    } catch (e) {
+      if (!data) $('queue-note').textContent = 'The latest data did not load. Reload the page to try again.';
+    }
+    setTimeout(load, 60000);
+  }
+
+  $('more').onclick = () => { allDays = true; feed(); };
+  addEventListener('hashchange', jump);
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) jump(); });
+  tick();
+  load();
+}
+</script>
+</body>
+</html>

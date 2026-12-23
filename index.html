@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brandon Van</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Brandon Van. Work, money, fun.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --dim: #8c8c8c; --line: #2b2b2b; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #000; color: #fff; font: 400 18px/1.5 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 808px; margin: 0 auto; padding: clamp(88px, 24vh, 240px) 24px 96px; }
+h1 { margin: 0; font-size: clamp(52px, 11vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -.045em; margin-left: -.05em; }
+nav { display: flex; gap: clamp(28px, 6vw, 48px); margin-top: clamp(28px, 5vw, 44px); }
+nav button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 22px; cursor: pointer; transition: color .2s; }
+nav button:hover, nav button[aria-expanded=true], nav:not(:has([aria-expanded=true])) button { color: #fff; }
+nav button[aria-expanded=true] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+section { padding-top: 40px; animation: open .35s ease-out; }
+@keyframes open { from { opacity: 0; transform: translateY(-8px); } }
+.clock { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px 12px; margin: 0; }
+.clock div { display: flex; flex-direction: column-reverse; }
+.clock dd { margin: 0; font-size: clamp(38px, 7vw, 60px); line-height: 1.1; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.clock dt { color: var(--dim); font-size: 16px; }
+h2 { margin: 0 0 16px; font-size: 18px; font-weight: 400; color: var(--dim); }
+.role { margin: 48px 0 0; font-size: 26px; line-height: 1.3; }
+.role span { display: block; color: var(--dim); font-size: 18px; margin-bottom: 4px; }
+ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+li { border-bottom: 1px solid var(--line); padding: 15px 0; font-size: 22px; line-height: 1.35; }
+li a { display: block; margin: -15px 0; padding: 15px 0; color: #fff; text-decoration: none; }
+li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { section { animation: none; } nav button { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Brandon Van</h1>
+<nav aria-label="Sections">
+<button type="button" id="b-work" aria-expanded="false" aria-controls="work">Work</button>
+<button type="button" id="b-money" aria-expanded="false" aria-controls="money">Money</button>
+<button type="button" id="b-fun" aria-expanded="false" aria-controls="fun">Fun</button>
+</nav>
+
+<section id="work" aria-labelledby="b-work" hidden>
+<h2>Time at Dell</h2>
+<dl class="clock" id="clock"></dl>
+<p class="role"><span>Role</span>Consultant - GTM</p>
+</section>
+
+<section id="money" aria-labelledby="b-money" hidden>
+<ul>
+<li><a href="/confluence/">Confluence V2</a></li>
+</ul>
+</section>
+
+<section id="fun" aria-labelledby="b-fun" hidden>
+<ul>
+<li><a href="https://chib.brandonvan.com">Chi Brawlers</a></li>
+</ul>
+</section>
+</main>
+<script>
+{
+  // First day at Dell. The clock runs on US Central time for every visitor.
+  const START = { y: 2007, m: 6, d: 10 };
+  const UNITS = ['years', 'months', 'days', 'hours', 'minutes', 'seconds'];
+  const central = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago', hourCycle: 'h23',
+    year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric'
+  });
+
+  function since(date) {
+    const n = {};
+    for (const p of central.formatToParts(date)) n[p.type] = Number(p.value);
+    let years = n.year - START.y, months = n.month - START.m, days = n.day - START.d;
+    if (days < 0) {
+      months--;
+      days += new Date(Date.UTC(n.year, n.month - 1, 0)).getUTCDate();
+    }
+    if (months < 0) { years--; months += 12; }
+    return [years, months, days, n.hour, n.minute, n.second];
+  }
+
+  const clock = document.getElementById('clock');
+  clock.innerHTML = UNITS.map(u => `<div><dt>${u}</dt><dd></dd></div>`).join('');
+  const cells = clock.querySelectorAll('dd'), labels = clock.querySelectorAll('dt');
+  function tick() {
+    since(new Date()).forEach((v, i) => {
+      cells[i].textContent = v;
+      labels[i].textContent = v === 1 ? UNITS[i].slice(0, -1) : UNITS[i];
+    });
+    setTimeout(tick, 1000 - Date.now() % 1000);
+  }
+  tick();
+
+  const buttons = [...document.querySelectorAll('nav button')];
+  const idOf = b => b.getAttribute('aria-controls');
+  function show(id) {
+    for (const b of buttons) {
+      const on = idOf(b) === id;
+      b.setAttribute('aria-expanded', on);
+      document.getElementById(idOf(b)).hidden = !on;
+    }
+  }
+  for (const b of buttons) b.addEventListener('click', () => {
+    const id = b.getAttribute('aria-expanded') === 'true' ? '' : idOf(b);
+    show(id);
+    history.replaceState(null, '', '#' + id);
+  });
+  const fromHash = () => show(location.hash.slice(1));
+  addEventListener('hashchange', fromHash);
+  fromHash();
+}
+</script>
+</body>
+</html>
