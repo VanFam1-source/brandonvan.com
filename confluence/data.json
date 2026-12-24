@@ -521,7 +521,12 @@
    "bull": "Free cash flow is strong, the debt is paid off, and the fraud and identity subscriptions are guided to keep growing at a healthy pace.",
    "bear": "Management guided to slower growth and thinner margins next year, check verification is in long-term decline, and volume has favored the down days.",
    "split": "Value against cash. Every scenario the value model builds lands below the price, while cash flow and analysts see more. The question is whether last year's returns are a base or a peak.",
-   "settles": "The February 4 report, for operating income and free cash flow in an investment year. Then subscription growth against last year's one-time surge in age checks."
+   "settles": "The February 4 report, for operating income and free cash flow in an investment year. Then subscription growth against last year's one-time surge in age checks.",
+   "confirm": {
+    "bull": 19.85,
+    "bear": 15.03,
+    "volume": true
+   }
   },
   {
    "id": "alnt-2026-12-23",
@@ -555,7 +560,12 @@
    "bull": "The best quarter in the company's history: orders far ahead of shipments, a growing backlog, and rising demand from data centers and defense.",
    "bear": "Management put the margin jump mostly down to product mix, cash flow went the wrong way, and the price needs years of very fast profit growth.",
    "split": "The business is at records while sellers still meet each rally. Either the market expects orders and margins to cool, or it marked down a good company along with the AI names.",
-   "settles": "The fourth-quarter report, expected around March 4 and not yet confirmed: operating margin, orders against shipments, and cash from operations."
+   "settles": "The fourth-quarter report, expected around March 4 and not yet confirmed: operating margin, orders against shipments, and cash from operations.",
+   "confirm": {
+    "bull": 86.81,
+    "bear": 75.89,
+    "volume": true
+   }
   },
   {
    "id": "adtn-2026-12-23",
@@ -589,7 +599,12 @@
    "bull": "Heavy buying showed up at the November low, the chief executive and finance chief bought shares in the open market, and optical demand from cloud customers is growing.",
    "bear": "Trailing operating profit is about zero, debt and a minority stake in its German unit rank ahead of common shareholders, and parts shortages are expected to last through 2027.",
    "split": "Tape against Value. The tape says informed buyers absorbed the November panic. Value says the price already needs more than management's own margin target.",
-   "settles": "The February 24 report: operating margin against guidance, cash flow and borrowing. The solvency screen flagged, which caps confidence at low."
+   "settles": "The February 24 report: operating margin against guidance, cash flow and borrowing. The solvency screen flagged, which caps confidence at low.",
+   "confirm": {
+    "bull": 7.98,
+    "bear": 5.99,
+    "volume": true
+   }
   },
   {
    "id": "celh-2026-12-22",
@@ -623,7 +638,12 @@
    "bull": "The chart has repaired since August, and Alani Nu is growing fast now that it moves through PepsiCo's delivery system.",
    "bear": "The namesake Celsius brand is still shrinking, sellers have met the last two pushes higher, and the price already asks for more profit growth than analysts expect.",
    "split": "Chart and tape say buyers have been in control since August. Value says the recovery is already paid for.",
-   "settles": "The fourth-quarter report, expected around February 25: whether Celsius brand sales stop falling and gross margin holds. An accounting screen fired because of the Alani Nu acquisition, which caps confidence at low."
+   "settles": "The fourth-quarter report, expected around February 25: whether Celsius brand sales stop falling and gross margin holds. An accounting screen fired because of the Alani Nu acquisition, which caps confidence at low.",
+   "confirm": {
+    "bull": 37.67,
+    "bear": 31.36,
+    "volume": true
+   }
   },
   {
    "id": "nok-2026-12-20",
@@ -657,7 +677,12 @@
    "bull": "Optical and IP networking demand is ahead of supply, AI and cloud orders more than doubled, and a base is forming in the chart.",
    "bear": "Cash is not following profit. Management cut its cash conversion guide while inventory climbed and restructuring ran on.",
    "split": "Profit against cash. The income statement says earnings are turning up; the cash flow statement has not agreed yet.",
-   "settles": "The January 28 report. Fourth-quarter free cash flow and the first 2027 guidance on cash and margin decide it."
+   "settles": "The January 28 report. Fourth-quarter free cash flow and the first 2027 guidance on cash and margin decide it.",
+   "confirm": {
+    "bull": 8.45,
+    "bear": 7.36,
+    "volume": true
+   }
   },
   {
    "id": "akam-2026-12-20",
@@ -695,7 +720,12 @@
    "facts": [
     "$14 billion",
     "15%"
-   ]
+   ],
+   "confirm": {
+    "bull": 121.41,
+    "bear": 105.44,
+    "volume": true
+   }
   },
   {
    "id": "qcom-2026-12-20",
@@ -732,7 +762,12 @@
    "settles": "The February 3 report: data center revenue against management's $650 million floor, and whether chip margins steady.",
    "facts": [
     "$650 million"
-   ]
+   ],
+   "confirm": {
+    "bull": 185.59,
+    "bear": 142.89,
+    "volume": false
+   }
   },
   {
    "id": "swbi-2026-12-16",
@@ -766,7 +801,12 @@
    "bull": "Background checks jumped in November, the company beat and raised its outlook, and it now owns Savage Arms.",
    "bear": "The price needs surge-level margins to last forever. The company has reached them in only three of the last ten years, each a buying rush.",
    "split": "Theme says demand is speeding up right now. The tape says large sellers are using that news to get out.",
-   "settles": "December background checks in early January, then the report around March 4 with a full quarter of Savage in it."
+   "settles": "December background checks in early January, then the report around March 4 with a full quarter of Savage in it.",
+   "confirm": {
+    "bull": 17.87,
+    "bear": 14.54,
+    "volume": true
+   }
   },
   {
    "id": "hban-2026-12-11",
@@ -800,7 +840,12 @@
    "bull": "The price asks for a lower return on equity than the bank is already earning, and liquidity covers uninsured deposits with room to spare.",
    "bear": "Troubled loans have risen four quarters in a row, guidance was cut in September, and a claimed data breach is under investigation and unverified.",
    "split": "One against three, so the system called a debate. Value could not be rebutted on arithmetic; the others disputed the timing.",
-   "settles": "The outcome of the breach investigation, and fourth-quarter results on January 28."
+   "settles": "The outcome of the breach investigation, and fourth-quarter results on January 28.",
+   "confirm": {
+    "bull": 14.68,
+    "bear": 12.59,
+    "volume": false
+   }
   },
   {
    "id": "stm-2026-12-09",
@@ -834,7 +879,12 @@
    "bull": "Orders are running at more than twice shipments, and data center revenue is guided to grow sharply in 2027.",
    "bear": "The stock is in a volume-backed decline, and its value still assumes profits near the last cycle's peak.",
    "split": "The order book against the price. Bookings, backlog and guidance all improved in October, and the stock kept falling.",
-   "settles": "The January 28 report, when management has promised a 2027 data center figure."
+   "settles": "The January 28 report, when management has promised a 2027 data center figure.",
+   "confirm": {
+    "bull": 48.2,
+    "bear": 37.03,
+    "volume": false
+   }
   }
  ]
 }
