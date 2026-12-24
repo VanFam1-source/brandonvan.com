@@ -38,6 +38,8 @@ ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line);
 li { border-bottom: 1px solid var(--line); padding: 15px 0; font-size: 22px; line-height: 1.35; }
 li a { display: block; margin: -15px 0; padding: 15px 0; color: #fff; text-decoration: none; }
 li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+li .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 16px 32px; align-items: center; }
+.game video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; background: #000; }
 .pair { display: flex; gap: clamp(28px, 6vw, 48px); border-bottom: 1px solid var(--line); }
 .pair li { border: 0; }
 @view-transition { navigation: auto; }
@@ -46,7 +48,7 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 ::view-transition-new(root) { mix-blend-mode: normal; mask: linear-gradient(90deg, transparent 50%, #000 60%) 0 0 / 250% 100% no-repeat; animation: wipe .95s cubic-bezier(.6, 0, .2, 1) both; }
 @keyframes wipe { from { mask-position: 0 0; } to { mask-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-@media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } .lists, .tools { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } .lists, .tools, li .game { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { section { animation: none; } nav button { transition: none; } }
 </style>
 </head>
@@ -93,7 +95,7 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 
 <section id="fun" aria-labelledby="b-fun" hidden>
 <ul>
-<li><a href="https://chib.brandonvan.com">Chi Brawlers</a></li>
+<li><a class="game" href="https://chib.brandonvan.com"><span>Chi Brawlers</span><video id="game-clip" src="/media/chi-brawlers.mp4" poster="/media/chi-brawlers.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></a></li>
 </ul>
 </section>
 
@@ -153,6 +155,7 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
   }
   tick();
 
+  const clip = document.getElementById('game-clip');
   const buttons = [...document.querySelectorAll('nav button')];
   const idOf = b => b.getAttribute('aria-controls');
   function show(id) {
@@ -161,6 +164,11 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
       b.setAttribute('aria-expanded', on);
       document.getElementById(idOf(b)).hidden = !on;
     }
+    // The game clip plays from the start whenever Fun opens. With reduced motion it stays a still.
+    if (id === 'fun' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      clip.currentTime = 0;
+      clip.play().catch(() => {});
+    } else clip.pause();
   }
   for (const b of buttons) b.addEventListener('click', () => {
     const id = b.getAttribute('aria-expanded') === 'true' ? '' : idOf(b);
