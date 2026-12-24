@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Brandon Van</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Brandon Van. Work, money, fun.">
+<meta name="description" content="Brandon Van. Work, money, fun, AI.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <script type="speculationrules">{ "prerender": [{ "urls": ["/how-it-works/"], "eagerness": "moderate" }] }</script>
@@ -31,12 +31,9 @@ h2 { margin: 0 0 16px; font-size: 18px; font-weight: 400; color: var(--dim); }
 .role { margin: 32px 0 0; font-size: 22px; line-height: 1.3; }
 .role span { display: block; color: var(--dim); font-size: 18px; margin-bottom: 4px; }
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 48px; }
-.lists h2, .ai h3 { margin-bottom: 12px; }
-.ai { margin-top: 56px; }
-.ai h2 { margin-bottom: 8px; color: #fff; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
-.ai h3 { margin-top: 0; font-size: 18px; font-weight: 400; color: var(--dim); }
-.ai ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border: 0; }
-.ai li { margin-top: -1px; border-top: 1px solid var(--line); }
+.lists h2, #ai h2 { margin-bottom: 12px; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border: 0; }
+.tools li { margin-top: -1px; border-top: 1px solid var(--line); }
 ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 li { border-bottom: 1px solid var(--line); padding: 15px 0; font-size: 22px; line-height: 1.35; }
 li a { display: block; margin: -15px 0; padding: 15px 0; color: #fff; text-decoration: none; }
@@ -49,7 +46,7 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 ::view-transition-new(root) { mix-blend-mode: normal; mask: linear-gradient(90deg, transparent 50%, #000 60%) 0 0 / 250% 100% no-repeat; animation: wipe .95s cubic-bezier(.6, 0, .2, 1) both; }
 @keyframes wipe { from { mask-position: 0 0; } to { mask-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-@media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } .lists, .ai ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } .lists, .tools { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { section { animation: none; } nav button { transition: none; } }
 </style>
 </head>
@@ -60,6 +57,7 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 <button type="button" id="b-work" aria-expanded="false" aria-controls="work">Work</button>
 <button type="button" id="b-money" aria-expanded="false" aria-controls="money">Money</button>
 <button type="button" id="b-fun" aria-expanded="false" aria-controls="fun">Fun</button>
+<button type="button" id="b-ai" aria-expanded="false" aria-controls="ai">AI</button>
 </nav>
 
 <section id="work" aria-labelledby="b-work" hidden>
@@ -83,28 +81,6 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 </ul>
 </div>
 </div>
-<div class="ai">
-<h2>AI</h2>
-<h3>Tools I'm using</h3>
-<ul>
-<li>Claude, Claude Code &amp; Projects</li>
-<li>Custom Skills &amp; Scheduled Agents</li>
-<li>MCP Connectors</li>
-<li>Gemini &amp; Gemini Spark</li>
-<li>Google Antigravity</li>
-<li>Nano Banana</li>
-<li>Grok &amp; Grok Tasks</li>
-<li>Local Agents on a Mac mini</li>
-<li>Telegram Bots</li>
-<li>Three.js</li>
-<li>TradingView</li>
-<li>Finviz</li>
-<li>Earnings Hub</li>
-<li>FMP Market Data</li>
-<li>GitHub</li>
-<li>Cloudflare</li>
-</ul>
-</div>
 </section>
 
 <section id="money" aria-labelledby="b-money" hidden>
@@ -118,6 +94,28 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 <section id="fun" aria-labelledby="b-fun" hidden>
 <ul>
 <li><a href="https://chib.brandonvan.com">Chi Brawlers</a></li>
+</ul>
+</section>
+
+<section id="ai" aria-labelledby="b-ai" hidden>
+<h2>Tools I'm using</h2>
+<ul class="tools">
+<li>Claude, Claude Code &amp; Projects</li>
+<li>Custom Skills &amp; Scheduled Agents</li>
+<li>MCP Connectors</li>
+<li>Gemini &amp; Gemini Spark</li>
+<li>Google Antigravity</li>
+<li>Nano Banana</li>
+<li>Grok &amp; Automations in Grok</li>
+<li>Local Agents on a Mac mini</li>
+<li>Telegram Bots</li>
+<li>Three.js</li>
+<li>TradingView</li>
+<li>Finviz</li>
+<li>Earnings Hub</li>
+<li>FMP Market Data</li>
+<li>GitHub</li>
+<li>Cloudflare</li>
 </ul>
 </section>
 </main>
