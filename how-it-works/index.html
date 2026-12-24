@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>How it works | Confluence</title>
+<link rel="expect" href="#rose" blocking="render">
+<script>
+// Browsers without page transitions get the same wipe on arrival from the homepage
+if (!('onpagereveal' in window) && document.referrer === location.origin + '/') document.documentElement.classList.add('arrive');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="One stock, seen through four lenses.">
 <link rel="canonical" href="https://brandonvan.com/how-it-works/">
@@ -45,7 +50,8 @@ h1 { font-size: clamp(42px, 6.6vw, 104px); max-width: 8.5em; }
 .note { position: absolute; right: clamp(20px, 4vw, 56px); top: 76px; z-index: 2; color: #8c8c8c; font-size: 15px; pointer-events: none; }
 #venn { padding: clamp(80px, 14vh, 160px) clamp(20px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px 72px; align-items: center; max-width: 1500px; margin: auto; }
 #venn h2 { font-size: clamp(40px, 5.4vw, 84px); } #venn h2 + p { margin-top: 24px; max-width: 30em; }
-#pick { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 28px; } #pick button { min-height: 44px; color: var(--dim); } #pick button:hover, #pick button[aria-pressed=true] { color: #fff; } #pick button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+#pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 8px; max-width: 30em; margin-top: 28px; }
+#pick button { text-align: left; line-height: 1.2; } #pick small { display: block; font-size: 14px; } #pick button { min-height: 44px; color: var(--dim); } #pick button:hover, #pick button[aria-pressed=true] { color: #fff; } #pick button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
 #why { margin-top: 14px; min-height: 12em; max-width: 34em; } #why p + p { margin-top: 10px; color: var(--dim); }
 .rose { position: relative; aspect-ratio: 1; width: 100%; max-width: 720px; justify-self: center; isolation: isolate; }
 .rose svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -60,6 +66,13 @@ h1 { font-size: clamp(42px, 6.6vw, 104px); max-width: 8.5em; }
 @media (max-width: 860px) { .dock, #venn, .me { grid-template-columns: minmax(0, 1fr); } .tell { justify-self: start; min-height: 5.8em; align-items: start; font-size: 17px; } .dock { gap: 6px; } .shelf { grid-template-columns: 1fr 1fr; } .note { display: none; } .rose { order: -1; } }
 @media (max-width: 560px) { .rose text { font-size: 25px; } .rose .st { font-size: 22px; transform: translateY(4px); } .rose .ver { font-size: 28px; } }
 @media (max-width: 460px) { .shelf { grid-template-columns: 1fr; } .tabs { justify-content: space-between; } }
+@view-transition { navigation: auto; }
+/* The incoming page is uncovered by a soft edge travelling left to right. The old page is covered just ahead of it, so their text never mixes. */
+::view-transition-old(root) { mix-blend-mode: normal; mask: linear-gradient(90deg, transparent 50%, #000 60%) 0 0 / 250% 100% no-repeat; animation: wipe .95s cubic-bezier(.6, 0, .2, 1) both; }
+::view-transition-new(root) { mix-blend-mode: normal; mask: linear-gradient(90deg, #000 40%, transparent 50%) 0 0 / 250% 100% no-repeat; animation: wipe .95s cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes wipe { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+.arrive main { mask: linear-gradient(90deg, #000 40%, transparent 50%) 0 0 / 250% 100% no-repeat; animation: wipe .95s cubic-bezier(.6, 0, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 </style></head><body>
 <main>
 <section id="stage">
@@ -158,7 +171,7 @@ const rose = $('#rose'), P = [[0, -1], [1, 0], [0, 1], [-1, 0]], nm = ['Tape', '
 rose.innerHTML = `<svg viewBox="-360 -360 720 720" role="img" id="svg">${P.map(p => `<circle r="205" style="--dx:${p[0] * 100}px;--dy:${p[1] * 100}px" stroke-width="2"/>`).join('')}${P.map((p, i) => `<text x="${p[0] * 236}" y="${p[1] * 236 - 4}">${nm[i]}</text><text class="st" x="${p[0] * 236}" y="${p[1] * 236 + 18}"></text>`).join('')}<g id="ver"></g></svg>`;
 const circ = [...rose.querySelectorAll('circle')], st = [...rose.querySelectorAll('.st')];
 const md = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-function list() { $('#pick').replaceChildren(...R.map((r, i) => { const b = document.createElement('button'), twin = R.some((q, k) => k !== i && q.t === r.t); b.type = 'button'; b.dataset.i = i; b.textContent = twin ? `${r.t} ${md(r.d)}` : r.t; b.setAttribute('aria-label', `${r.n}, ${md(r.d)}`); return b; })); }
+function list() { $('#pick').replaceChildren(...R.map((r, i) => { const b = document.createElement('button'), twin = R.some((q, k) => k !== i && q.t === r.t); b.type = 'button'; b.dataset.i = i; b.textContent = r.t; if (twin) { const s = document.createElement('small'); s.textContent = md(r.d); b.append(s); } b.setAttribute('aria-label', `${r.n}, ${md(r.d)}`); return b; })); }
 // break a verdict at its comma, then at words, so it fits the space where the circles cross
 const wrap = v => v.split(/(?<=,) /).flatMap(p => { const o = ['']; for (const q of p.split(' ')) { const l = o.at(-1); if (l && (l + ' ' + q).length > 15) o.push(q); else o[o.length - 1] = l ? l + ' ' + q : q; } return o; });
 let on = -1;
@@ -171,6 +184,7 @@ function show(i) {
 }
 $('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; picked = true; rose.classList.add('apart'); setTimeout(() => { show(+b.dataset.i); rose.classList.remove('apart'); }, calm ? 0 : 420); });
 const best = () => { const n = R.map(r => r.s.filter(v => v > 0).length); return n.indexOf(Math.max(...n)); }; // open on the report with the most lenses in favor
+document.querySelector('main').addEventListener('animationend', e => { if (e.animationName === 'wipe') document.documentElement.classList.remove('arrive'); });
 list(); show(best());
 // the same file the Confluence page reads. If it is missing or its shape changed, the copy above stays
 async function refresh() {
