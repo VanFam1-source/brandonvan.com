@@ -61,9 +61,19 @@ h1 { font-size: clamp(42px, 6.6vw, 104px); max-width: 8.5em; }
 .close { background: #fff; color: #000; --dim: #5c5c5c; padding: clamp(80px, 14vh, 160px) clamp(20px, 4vw, 56px); } .close > * { max-width: 1240px; margin-inline: auto; }
 .close h2 { font-size: clamp(40px, 6.4vw, 96px); }
 .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 40px; margin-top: clamp(48px, 9vh, 96px); } .shelf h3 { font-size: 26px; letter-spacing: -.02em; } .shelf p { margin-top: 10px; }
-.me { margin-top: clamp(72px, 12vh, 140px); padding-top: 40px; border-top: 1px solid #000; display: grid; grid-template-columns: minmax(0, 1.6fr) auto; gap: 40px 64px; align-items: end; } .me p { font-size: clamp(24px, 2.7vw, 38px); line-height: 1.22; letter-spacing: -.02em; }
-.close .go { background: #000; color: #fff; } .go { justify-self: start; } .close .small { margin-top: 48px; }
-@media (max-width: 860px) { .dock, #venn, .me { grid-template-columns: minmax(0, 1fr); } .tell { justify-self: start; min-height: 5.8em; align-items: start; font-size: 17px; } .dock { gap: 6px; } .shelf { grid-template-columns: 1fr 1fr; } .note { display: none; } .rose { order: -1; } }
+.day { margin-top: clamp(72px, 12vh, 140px); padding-top: 40px; border-top: 1px solid #000; display: grid; grid-template: "head runs" auto "clock runs" 1fr "act runs" auto / minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px 72px; }
+.day h3 { grid-area: head; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; max-width: 11em; }
+.clock { grid-area: clock; align-self: end; } .clock b { display: block; font-weight: 500; font-size: clamp(72px, 9.6vw, 136px); line-height: .95; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; } .clock span { display: block; margin-top: 14px; min-height: 1.5em; }
+.act { grid-area: act; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; } .act button { min-height: 44px; color: var(--dim); } .act button:hover { color: #000; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+#runs { grid-area: runs; list-style: none; margin: 0; padding: 0; isolation: isolate; background: #fff; }
+#runs li { position: relative; display: grid; grid-template-columns: 5.6em minmax(0, 1fr); padding: 15px 16px; border-bottom: 1px solid #d9d9d9; } #runs li:last-child { border: 0; }
+#runs time { font-variant-numeric: tabular-nums; line-height: 1.45; } #runs h4 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+#runs p { margin-top: 5px; min-height: 2.8em; font-size: 17px; line-height: 1.4; color: #444; clip-path: inset(0 calc(100% - var(--out, 1) * 100%) 0 0); }
+#runs time, #runs h4 { opacity: var(--ink, 1); }
+/* the bar that crosses a row while its agent runs: it inverts whatever is under it */
+#runs li::after { content: ""; position: absolute; inset: 0; background: #fff; mix-blend-mode: difference; pointer-events: none; clip-path: inset(0 calc(100% - var(--b, 0) * 100%) 0 calc(var(--a, 0) * 100%)); }
+.close .go { background: #000; color: #fff; } .close .small { margin-top: 48px; }
+@media (max-width: 860px) { .dock, #venn { grid-template-columns: minmax(0, 1fr); } .tell { justify-self: start; min-height: 5.8em; align-items: start; font-size: 17px; } .dock { gap: 6px; } .shelf { grid-template-columns: 1fr 1fr; } .note { display: none; } .rose { order: -1; } .day { grid-template: "head" auto "clock" auto "runs" auto "act" auto / minmax(0, 1fr); gap: 28px; } .clock span { min-height: 3em; } #runs li { margin: 0 -16px; } }
 @media (max-width: 560px) { .rose text { font-size: 25px; } .rose .st { font-size: 22px; transform: translateY(4px); } .rose .ver { font-size: 28px; } }
 @media (max-width: 460px) { .shelf { grid-template-columns: 1fr; } .tabs { justify-content: space-between; } }
 @view-transition { navigation: auto; }
@@ -94,8 +104,12 @@ h1 { font-size: clamp(42px, 6.6vw, 104px); max-width: 8.5em; }
 <div><h3>Value</h3><p>McKinsey’s Valuation in the chair, with Benjamin Graham beside it asking what happens if it is wrong.</p></div>
 <div><h3>Theme</h3><p>The last earnings call, ninety days of news and a calendar of catalysts, for and against.</p></div>
 </div>
-<div class="me"><p>I’m Brandon Van, a thematic swing trader. The research is my own. Confluence runs on FMP data, Claude subscriptions and local agents on a Mac mini.</p><a class="go" href="/confluence/">See the live system</a></div>
-<p class="small">A record of my own process and research. Not investment advice.</p>
+<div class="day" id="day"><h3>Every trading day, the agents run on their own.</h3>
+<div class="clock"><b id="clk" aria-hidden="true">9:00</b><span id="now"></span></div>
+<ol id="runs"></ol>
+<div class="act"><a class="go" href="/confluence/">See the live system</a><button type="button" id="again">Play again</button></div></div>
+<p class="small" id="from">Times are US Central.</p>
+<p class="small" style="margin-top: 6px">A record of my own process and research. Not investment advice.</p>
 </section>
 </main>
 <script>
@@ -186,10 +200,52 @@ $('#pick').addEventListener('click', e => { const b = e.target.closest('button')
 const best = () => { const n = R.map(r => r.s.filter(v => v > 0).length); return n.indexOf(Math.max(...n)); }; // open on the report with the most lenses in favor
 document.querySelector('main').addEventListener('animationend', e => { if (e.animationName === 'wipe') document.documentElement.classList.remove('arrive'); });
 list(); show(best());
+
+// the agents' day: a clock moves through the real run times, and each row shows what that run wrote in the public log
+// Times and market holidays match the countdown on the Confluence page
+const RUNS = [['Opening read', 9, 0, 'Which groups lead at the open, and which trail.'], ['Midday themes', 12, 0, 'Whether a whole theme is moving, or only one name in it.'], ['Trend scan', 16, 30, 'Which names deserve a closer look after the close.'], ['Close strength', 16, 40, 'Which names finished strong or weak.'], ['Hey Boss', 16, 55, 'One message to my phone: what moved, why, and what to ask next.']];
+const CLOSED = new Set(['2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24']);
+const two = n => String(n).padStart(2, '0'), at = r => r[1] * 60 + r[2], hm = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${two(Math.floor(m % 60))}`;
+$('#runs').innerHTML = RUNS.map(r => `<li><time datetime="${two(r[1])}:${two(r[2])}">${hm(at(r))} ${r[1] < 12 ? 'AM' : 'PM'}</time><div><h4>${r[0]}</h4><p>${r[3]}</p></div></li>`).join('');
+const rows = [...document.querySelectorAll('#runs li')], ROLL = .9, RUN = 1.5, STEP = ROLL + RUN, END = RUNS.length * STEP + .5;
+const ease = u => (u = Math.max(0, Math.min(1, u)), u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2);
+const put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+function day(t) { // the picture at t seconds; from END on, the real countdown to the next run
+  rows.forEach((li, k) => { const u = t - k * STEP - ROLL, b = ease(u / .7), a = ease((u - .8) / .7); li.style.setProperty('--b', b); li.style.setProperty('--a', a); li.style.setProperty('--out', b); li.style.setProperty('--ink', u < 0 ? .35 : 1); });
+  if (t >= END) return next();
+  const k = Math.min(RUNS.length - 1, Math.floor(t / STEP)), from = k ? at(RUNS[k - 1]) : 8 * 60 + 30, u = t - k * STEP;
+  put($('#clk'), hm(Math.round(from + (at(RUNS[k]) - from) * ease(u / ROLL)))); put($('#now'), u < ROLL ? '\u00a0' : `${RUNS[k][0]} is running`);
+}
+const cst = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+function next() {
+  const p = {}; for (const q of cst.formatToParts(new Date())) p[q.type] = +q.value; const now = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  for (let i = 0; i < 10; i++) {
+    const d = new Date(Date.UTC(p.year, p.month - 1, p.day + i)); if (d.getUTCDay() % 6 === 0 || CLOSED.has(d.toISOString().slice(0, 10))) continue;
+    const r = RUNS.find(r => +d + at(r) * 6e4 > now); if (!r) continue;
+    const s = Math.floor((+d + at(r) * 6e4 - now) / 1000); put($('#clk'), `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`); put($('#now'), `until the next run: ${r[0]}, ${i ? d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long' }) : 'today'} at ${hm(at(r))} ${r[1] < 12 ? 'AM' : 'PM'}`); return;
+  }
+}
+let t0 = 0, playing = false;
+const step = n => { if (!playing) return; const t = (n - t0) / 1000; day(t); if (t < END) requestAnimationFrame(step); else playing = false; };
+const play = () => { t0 = performance.now(); if (!playing) { playing = true; requestAnimationFrame(step); } };
+setInterval(() => { if (!playing && begun) next(); }, 1000);
+let begun = calm; day(calm ? END : 0); $('#again').hidden = calm; $('#again').addEventListener('click', play);
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting && !calm) { begun = true; play(); o.disconnect(); } }, { threshold: .35 }).observe($('#runs'));
+// the newest day in the log on which every run left a line
+function log(feed) {
+  const days = [...new Set(feed.map(f => f.at.slice(0, 10)))].sort().reverse();
+  for (const d of days) {
+    const got = RUNS.map(r => feed.find(f => f.at.startsWith(d) && (r[0] === 'Hey Boss' ? f.kind === 'heyboss' : f.source === r[0])));
+    if (!got.every(f => f && (f.kind === 'heyboss' ? f.title : f.text))) continue;
+    got.forEach((f, k) => { let s = f.kind === 'heyboss' ? `${f.title}.` : f.text; if (s.length > 105) { let o = ''; for (const q of s.split(/(?<=\.) /)) { if (o && (o + q).length > 105) break; o += (o && ' ') + q; } s = o; } rows[k].querySelector('p').textContent = s; });
+    $('#from').textContent = `What the agents wrote on ${new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}. Times are US Central.`; return;
+  }
+}
 // the same file the Confluence page reads. If it is missing or its shape changed, the copy above stays
 async function refresh() {
   try {
     const d = await (await fetch('../confluence/data.json', { cache: 'no-cache' })).json();
+    try { log(d.feed); } catch (e) {}
     const N = d.reports.slice(0, 10).map(r => { const l = nm.map(n => r.lenses.find(q => q.lens === n)); return { id: r.id, t: r.ticker, n: r.name, d: r.date, v: r.verdict, s: l.map(q => q.sign), w: l.map(q => q.state), split: r.split, settles: r.settles }; });
     if (!N.length || !N.every(r => r.t && r.n && r.v && r.split && r.settles && /^\d{4}-\d\d-\d\d$/.test(r.d) && r.s.every(v => [-1, 0, 1].includes(v)))) return;
     const keep = picked && N.findIndex(r => r.id === R[on].id); R = N; list(); show(keep > 0 || keep === 0 ? keep : best());
