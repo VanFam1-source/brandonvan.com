@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:12:35-06:00",
+ "updated": "2026-12-24T17:12:51-06:00",
  "heldAsOf": "2026-12-23",
  "names": [
   {
@@ -75,8 +75,7 @@
    "name": "Qualcomm",
    "status": "held",
    "date": "2026-12-20",
-   "verdict": "Early, not yet",
-   "report": "qcom-2026-12-20"
+   "verdict": "Early, not yet"
   },
   {
    "ticker": "VIAV",
@@ -188,6 +187,58 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-24T16:56:00-06:00",
+   "kind": "heyboss",
+   "title": "3 things worth your attention today",
+   "market": "A half session, and nearly every group rose. Robotics and software led at the open and held to the close. Semiconductors were the only group to fall.",
+   "items": [
+    {
+     "head": "$RPD, up, not held",
+     "why": "The cybersecurity name closed at the top of its range at a new yearly high, on a full day's volume in a half session. No news, filing or deal report. My inference: a short squeeze, or positioning ahead of a convertible debt payoff in March, not fundamentals.",
+     "ask": [
+      "Does an ownership filing or deal report appear by Monday?",
+      "Does the move hold through a full session?"
+     ]
+    },
+    {
+     "head": "$MU and $RMBS, down, both held",
+     "why": "Semiconductors gave back a morning bounce after reports that the President said he will sign the chip export bill. He has until January 1. Micron opened higher, reversed and closed near its low. Cuts the other way: volume was half-day, Qualcomm closed green, and the trade truce leaves room to ease the chip rules.",
+     "ask": [
+      "Does the signed bill name memory, or only logic and tools?",
+      "Does Micron hold Tuesday's low?"
+     ]
+    },
+    {
+     "head": "$AGLT, up, not held",
+     "why": "Agility Robotics, a humanoid robot maker that went public through a SPAC in November, jumped on heavy volume after two down days, with robotics leading all day. No new news. Cuts the other way: shares still locked up, little revenue yet, and the other robotics names on the list did not follow.",
+     "ask": [
+      "How large is the float, and when does the first lockup expire?",
+      "Who is behind its conditional robot orders?"
+     ]
+    }
+   ],
+   "passed": "$XIFR, up on a buyout by Ares, cause known. $MSTR, $IREN and $BMNR, up with bitcoin."
+  },
+  {
+   "at": "2026-12-24T16:40:00-06:00",
+   "kind": "line",
+   "source": "Close strength",
+   "text": "No name on the list met the bar for a strong or weak close."
+  },
+  {
+   "at": "2026-12-24T16:30:00-06:00",
+   "kind": "line",
+   "source": "Trend scan",
+   "text": "Flagged for a closer look: $XIFR, $AGLT, $MAAS, $ONDS and $IREN."
+  },
+  {
+   "at": "2026-12-24T14:06:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Shift4 Payments finished. Early, value-trap risk.",
+   "report": "four-2026-12-24"
+  },
   {
    "at": "2026-12-24T12:00:00-06:00",
    "kind": "line",
@@ -417,8 +468,7 @@
    "at": "2026-12-20T23:22:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Qualcomm finished. Early, not yet.",
-   "report": "qcom-2026-12-20"
+   "text": "Qualcomm finished. Early, not yet."
   },
   {
    "at": "2026-12-18T17:07:00-06:00",
@@ -525,6 +575,45 @@
   }
  ],
  "reports": [
+  {
+   "id": "four-2026-12-24",
+   "ticker": "FOUR",
+   "name": "Shift4 Payments",
+   "date": "2026-12-24",
+   "verdict": "Early, value-trap risk",
+   "confidence": "Low",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "No signal",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Headwind",
+     "sign": -1
+    }
+   ],
+   "bull": "Free cash flow is strong for the size of the company, it has been buying back a lot of its own stock, and the underlying business earns well above its cost of capital before acquisitions are counted.",
+   "bear": "Counting what it paid for acquisitions, returns sit below the cost of capital. Debt is heavy, and management just lowered this year's guide and pointed to slower growth in 2027.",
+   "split": "Reported profit against cash. The two views differ on whether the cost of past acquisitions is a real expense. It is if the company keeps buying growth, and it is not if growth turns organic.",
+   "settles": "The February 25 report: the formal 2027 growth guide, free cash flow, debt levels, and whether another large deal appears. The financial statement screen flagged, which caps confidence at low.",
+   "confirm": {
+    "bull": 46.48,
+    "bear": 36.81,
+    "volume": true
+   }
+  },
   {
    "id": "spcx-2026-12-23",
    "ticker": "SPCX",
@@ -881,48 +970,6 @@
     "bull": 121.41,
     "bear": 105.44,
     "volume": true
-   }
-  },
-  {
-   "id": "qcom-2026-12-20",
-   "ticker": "QCOM",
-   "name": "Qualcomm",
-   "date": "2026-12-20",
-   "verdict": "Early, not yet",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Accumulating",
-     "sign": 1
-    },
-    {
-     "lens": "Chart",
-     "state": "No edge",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Neutral",
-     "sign": 0
-    }
-   ],
-   "bull": "Data center revenue has started shipping, automotive nearly doubled over the year, and selling pressure is thinning out.",
-   "bear": "The major trend is still down, operating margin just fell, and Apple's business is rolling off.",
-   "split": "Value argues with itself. The model says the price pays for more than the plan, while peers make Qualcomm look like a handset company with the data center option thrown in.",
-   "settles": "The February 3 report: data center revenue against management's $650 million floor, and whether chip margins steady.",
-   "facts": [
-    "$650 million"
-   ],
-   "confirm": {
-    "bull": 185.59,
-    "bear": 142.89,
-    "volume": false
    }
   }
  ]
