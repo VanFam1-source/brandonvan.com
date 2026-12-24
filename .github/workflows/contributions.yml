@@ -1,0 +1,39 @@
+# Reads the public GitHub contribution calendar every hour and keeps the
+# newest copy on the "contributions" branch, where the homepage reads it.
+# A separate branch keeps these updates out of main and out of Pages builds.
+name: Contribution grid
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/contributions.yml]
+permissions:
+  contents: write
+concurrency: contributions
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Read the calendar
+        run: |
+          gh api graphql -F login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) { user(login: $login) { login contributionsCollection { contributionCalendar {
+              totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }' \
+          | jq -c '.data.user | .contributionsCollection.contributionCalendar as $c | {
+              login, total: $c.totalContributions,
+              days: [$c.weeks[].contributionDays[] | [.date, .contributionCount,
+                ({NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4}[.contributionLevel])]] }' > contributions.json
+          jq -e '(.days | length) > 350' contributions.json
+      - name: Save it if it changed
+        run: |
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/contributions/contributions.json"
+          if curl -fsS "$url" -o old.json && cmp -s old.json contributions.json; then echo "No change."; exit 0; fi
+          mkdir out && cp contributions.json out/ && cd out
+          git init -q -b contributions
+          git add contributions.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update contribution grid'
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" contributions
