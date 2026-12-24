@@ -24,12 +24,14 @@ section { padding-top: 40px; animation: open .35s ease-out; }
 @keyframes open { from { opacity: 0; transform: translateY(-8px); } }
 .clock { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px 12px; margin: 0; }
 .clock div { display: flex; flex-direction: column-reverse; }
-.clock dd { margin: 0; font-size: clamp(38px, 7vw, 60px); line-height: 1.1; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.clock dd { margin: 0; font-size: clamp(28px, 4.4vw, 36px); line-height: 1.15; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .clock dt { color: var(--dim); font-size: 16px; }
 h2 { margin: 0 0 16px; font-size: 18px; font-weight: 400; color: var(--dim); }
 .about { margin: 0 0 40px; font-size: 22px; line-height: 1.45; text-wrap: pretty; }
-.role { margin: 48px 0 0; font-size: 26px; line-height: 1.3; }
+.role { margin: 32px 0 0; font-size: 22px; line-height: 1.3; }
 .role span { display: block; color: var(--dim); font-size: 18px; margin-bottom: 4px; }
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 48px; }
+.lists h2 { margin-bottom: 12px; }
 ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 li { border-bottom: 1px solid var(--line); padding: 15px 0; font-size: 22px; line-height: 1.35; }
 li a { display: block; margin: -15px 0; padding: 15px 0; color: #fff; text-decoration: none; }
@@ -42,7 +44,7 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 ::view-transition-new(root) { mix-blend-mode: normal; mask: linear-gradient(90deg, transparent 50%, #000 60%) 0 0 / 250% 100% no-repeat; animation: wipe .95s cubic-bezier(.6, 0, .2, 1) both; }
 @keyframes wipe { from { mask-position: 0 0; } to { mask-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-@media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } .lists { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { section { animation: none; } nav button { transition: none; } }
 </style>
 </head>
@@ -59,6 +61,21 @@ li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-un
 <h2>Time at Dell</h2>
 <dl class="clock" id="clock"></dl>
 <p class="role"><span>Role</span>Consultant - GTM</p>
+<div class="lists">
+<div>
+<h2>What I'm interested in</h2>
+<ul>
+<li>Post Quantum Cryptography</li>
+</ul>
+</div>
+<div>
+<h2>What I'm building</h2>
+<ul>
+<li><a href="/confluence/">Confluence</a></li>
+<li><a href="https://chib.brandonvan.com">Chi Brawlers</a></li>
+</ul>
+</div>
+</div>
 </section>
 
 <section id="money" aria-labelledby="b-money" hidden>
