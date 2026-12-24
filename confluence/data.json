@@ -570,7 +570,7 @@
   {
    "id": "adtn-2026-12-23",
    "ticker": "ADTN",
-   "name": "Adtran",
+   "name": "Adtran Holdings",
    "date": "2026-12-23",
    "verdict": "Early, not yet",
    "confidence": "Low",
@@ -687,7 +687,7 @@
   {
    "id": "akam-2026-12-20",
    "ticker": "AKAM",
-   "name": "Akamai",
+   "name": "Akamai Technologies",
    "date": "2026-12-20",
    "verdict": "Momentum, not investment",
    "confidence": "Low",
@@ -772,7 +772,7 @@
   {
    "id": "swbi-2026-12-16",
    "ticker": "SWBI",
-   "name": "Smith & Wesson",
+   "name": "Smith & Wesson Brands",
    "date": "2026-12-16",
    "verdict": "Momentum, not investment",
    "confidence": "Medium",
