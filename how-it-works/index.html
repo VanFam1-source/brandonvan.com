@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How it works | Confluence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One stock, seen through four lenses.">
+<link rel="canonical" href="https://brandonvan.com/how-it-works/">
+<meta property="og:title" content="You see a line. Look closer.">
+<meta property="og:description" content="How Confluence reads one stock through four lenses.">
+<meta property="og:url" content="https://brandonvan.com/how-it-works/">
+<meta property="og:image" content="https://brandonvan.com/how-it-works/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --dim: #9c9c9c; --line: #2b2b2b; --for: #3f96e8; --against: #e8743a; --even: #4a4a4a; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #000; color: #fff; font: 400 18px/1.5 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 0 clamp(20px, 4vw, 56px); height: 68px; font-size: 17px; }
+.top a { text-decoration: none; padding: 12px 0; }
+.top a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.go { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #fff; color: #000; text-decoration: none; font-size: 18px; font-weight: 500; border-radius: 999px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.go:hover { transform: scale(1.03); }
+.small { color: var(--dim); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+#stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; touch-action: pan-y; cursor: none; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#stage .top { position: absolute; inset: 0 0 auto; z-index: 3; cursor: auto; }
+.say { position: absolute; left: clamp(20px, 4vw, 56px); top: 84px; z-index: 2; pointer-events: none; mix-blend-mode: difference; }
+h1 { font-size: clamp(42px, 6.6vw, 104px); max-width: 8.5em; }
+.dock { position: absolute; z-index: 3; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(20px, 4vh, 40px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 56px; align-items: end; cursor: auto; }
+.tabs { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+.tabs button { font-size: clamp(22px, 2.3vw, 34px); letter-spacing: -.025em; min-height: 52px; color: #8c8c8c; position: relative; transition: color .2s; }
+.tabs button:hover, .tabs button[aria-pressed=true] { color: #fff; }
+.tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .35s; } .tabs button[aria-pressed=true]::after { transform: none; }
+.tell { max-width: 34em; justify-self: end; font-size: 18px; line-height: 1.4; min-height: 4.2em; display: flex; align-items: end; }
+.note { position: absolute; right: clamp(20px, 4vw, 56px); top: 76px; z-index: 2; color: #8c8c8c; font-size: 15px; pointer-events: none; }
+#venn { padding: clamp(80px, 14vh, 160px) clamp(20px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px 72px; align-items: center; max-width: 1500px; margin: auto; }
+#venn h2 { font-size: clamp(40px, 5.4vw, 84px); } #venn h2 + p { margin-top: 24px; max-width: 30em; }
+#pick { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 28px; } #pick button { min-height: 44px; color: var(--dim); } #pick button:hover, #pick button[aria-pressed=true] { color: #fff; } #pick button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+#why { margin-top: 14px; min-height: 12em; max-width: 34em; } #why p + p { margin-top: 10px; color: var(--dim); }
+.rose { position: relative; aspect-ratio: 1; width: 100%; max-width: 720px; justify-self: center; isolation: isolate; }
+.rose svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rose circle { mix-blend-mode: difference; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1), fill .5s, stroke .5s; transform: translate(calc(var(--dx) * var(--far, 1)), calc(var(--dy) * var(--far, 1))); }
+.rose text { font: 500 20px "Instrument Sans", Arial, sans-serif; text-anchor: middle; fill: #fff; mix-blend-mode: difference; letter-spacing: -.01em; } .rose .st { font-weight: 400; font-size: 17px; }
+.rose .ver { font-size: 25px; letter-spacing: -.03em; transition: opacity .5s .6s; } .rose.apart .ver { opacity: 0; transition: opacity .1s; } .rose.apart { --far: 1.42; }
+.close { background: #fff; color: #000; --dim: #5c5c5c; padding: clamp(80px, 14vh, 160px) clamp(20px, 4vw, 56px); } .close > * { max-width: 1240px; margin-inline: auto; }
+.close h2 { font-size: clamp(40px, 6.4vw, 96px); }
+.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 40px; margin-top: clamp(48px, 9vh, 96px); } .shelf h3 { font-size: 26px; letter-spacing: -.02em; } .shelf p { margin-top: 10px; }
+.me { margin-top: clamp(72px, 12vh, 140px); padding-top: 40px; border-top: 1px solid #000; display: grid; grid-template-columns: minmax(0, 1.6fr) auto; gap: 40px 64px; align-items: end; } .me p { font-size: clamp(24px, 2.7vw, 38px); line-height: 1.22; letter-spacing: -.02em; }
+.close .go { background: #000; color: #fff; } .go { justify-self: start; } .close .small { margin-top: 48px; }
+@media (max-width: 860px) { .dock, #venn, .me { grid-template-columns: minmax(0, 1fr); } .tell { justify-self: start; min-height: 5.8em; align-items: start; font-size: 17px; } .dock { gap: 6px; } .shelf { grid-template-columns: 1fr 1fr; } .note { display: none; } .rose { order: -1; } }
+@media (max-width: 560px) { .rose text { font-size: 25px; } .rose .st { font-size: 22px; transform: translateY(4px); } .rose .ver { font-size: 28px; } }
+@media (max-width: 460px) { .shelf { grid-template-columns: 1fr; } .tabs { justify-content: space-between; } }
+</style></head><body>
+<main>
+<section id="stage">
+<header class="top"><a href="/">Brandon Van</a><a href="/confluence/">Confluence</a></header>
+<canvas id="c" role="img" aria-label="A price line. A lens moves over it and shows a different reading for each of the four lenses."></canvas>
+<div class="say"><h1>You see a line. Look closer.</h1></div>
+<p class="note">Drawn to explain the method. Not a real stock.</p>
+<div class="dock"><div class="tabs" id="tabs" role="group" aria-label="Lens"></div><p class="tell" id="tell" aria-live="polite"></p></div>
+</section>
+<section id="venn">
+<div><h2>Then the four lenses have to overlap.</h2><p id="which">My last ten full reports. A filled circle is a lens in favor. The verdict sits where all four cross.</p><div id="pick" role="group" aria-label="Pick a report"></div><div id="why" aria-live="polite"></div></div>
+<div class="rose apart" id="rose"></div>
+</section>
+<section class="close">
+<h2>Each lens is a shelf of books I trust, applied the same way every time.</h2>
+<div class="shelf">
+<div><h3>Tape</h3><p>Anna Coulling and Wyckoff on volume. Effort against result, one day at a time.</p></div>
+<div><h3>Chart</h3><p>John Murphy on trend, Constance Brown on momentum, Thomas Bulkowski on how often a pattern works.</p></div>
+<div><h3>Value</h3><p>McKinsey’s Valuation in the chair, with Benjamin Graham beside it asking what happens if it is wrong.</p></div>
+<div><h3>Theme</h3><p>The last earnings call, ninety days of news and a calendar of catalysts, for and against.</p></div>
+</div>
+<div class="me"><p>I’m Brandon Van, a thematic swing trader. The research is my own. Confluence runs on FMP data, Claude subscriptions and local agents on a Mac mini.</p><a class="go" href="/confluence/">See the live system</a></div>
+<p class="small">A record of my own process and research. Not investment advice.</p>
+</section>
+</main>
+<script>
+{
+// The last ten reports. This copy shows at once, then the live file replaces it (see refresh).
+let R = [{"id": "mitk-2026-12-23", "t": "MITK", "n": "Mitek Systems", "d": "2026-12-23", "v": "Early, not yet", "c": "Medium", "s": [0, 0, -1, 0], "w": ["No signal", "Rangebound", "Stretched", "Neutral"], "bull": "Free cash flow is strong, the debt is paid off, and the fraud and identity subscriptions are guided to keep growing at a healthy pace.", "bear": "Management guided to slower growth and thinner margins next year, check verification is in long-term decline, and volume has favored the down days.", "split": "Value against cash. Every scenario the value model builds lands below the price, while cash flow and analysts see more. The question is whether last year's returns are a base or a peak.", "settles": "The February 4 report, for operating income and free cash flow in an investment year. Then subscription growth against last year's one-time surge in age checks."}, {"id": "alnt-2026-12-23", "t": "ALNT", "n": "Allient", "d": "2026-12-23", "v": "Not yet", "c": "Medium", "s": [-1, 0, -1, 1], "w": ["Markdown", "Rangebound", "Stretched", "Tailwind"], "bull": "The best quarter in the company's history: orders far ahead of shipments, a growing backlog, and rising demand from data centers and defense.", "bear": "Management put the margin jump mostly down to product mix, cash flow went the wrong way, and the price needs years of very fast profit growth.", "split": "The business is at records while sellers still meet each rally. Either the market expects orders and margins to cool, or it marked down a good company along with the AI names.", "settles": "The fourth-quarter report, expected around March 4 and not yet confirmed: operating margin, orders against shipments, and cash from operations."}, {"id": "adtn-2026-12-23", "t": "ADTN", "n": "Adtran", "d": "2026-12-23", "v": "Early, not yet", "c": "Low", "s": [1, 0, -1, -1], "w": ["Accumulating", "Rangebound", "Stretched", "Headwind"], "bull": "Heavy buying showed up at the November low, the chief executive and finance chief bought shares in the open market, and optical demand from cloud customers is growing.", "bear": "Trailing operating profit is about zero, debt and a minority stake in its German unit rank ahead of common shareholders, and parts shortages are expected to last through 2027.", "split": "Tape against Value. The tape says informed buyers absorbed the November panic. Value says the price already needs more than management's own margin target.", "settles": "The February 24 report: operating margin against guidance, cash flow and borrowing. The solvency screen flagged, which caps confidence at low."}, {"id": "celh-2026-12-22", "t": "CELH", "n": "Celsius Holdings", "d": "2026-12-22", "v": "Momentum, not investment", "c": "Low", "s": [1, 0, -1, 0], "w": ["Accumulating", "Rangebound", "Stretched", "Neutral"], "bull": "The chart has repaired since August, and Alani Nu is growing fast now that it moves through PepsiCo's delivery system.", "bear": "The namesake Celsius brand is still shrinking, sellers have met the last two pushes higher, and the price already asks for more profit growth than analysts expect.", "split": "Chart and tape say buyers have been in control since August. Value says the recovery is already paid for.", "settles": "The fourth-quarter report, expected around February 25: whether Celsius brand sales stop falling and gross margin holds. An accounting screen fired because of the Alani Nu acquisition, which caps confidence at low."}, {"id": "nok-2026-12-20", "t": "NOK", "n": "Nokia", "d": "2026-12-20", "v": "Early, not yet", "c": "Medium", "s": [0, 0, -1, 0], "w": ["Unconfirmed", "Rangebound", "Stretched", "Neutral"], "bull": "Optical and IP networking demand is ahead of supply, AI and cloud orders more than doubled, and a base is forming in the chart.", "bear": "Cash is not following profit. Management cut its cash conversion guide while inventory climbed and restructuring ran on.", "split": "Profit against cash. The income statement says earnings are turning up; the cash flow statement has not agreed yet.", "settles": "The January 28 report. Fourth-quarter free cash flow and the first 2027 guidance on cash and margin decide it."}, {"id": "akam-2026-12-20", "t": "AKAM", "n": "Akamai", "d": "2026-12-20", "v": "Momentum, not investment", "c": "Low", "s": [1, 1, -1, 1], "w": ["Markup", "Bullish", "Stretched", "Tailwind"], "bull": "Akamai has signed more than $14 billion of multiyear cloud infrastructure commitments, and the chart broke out with all three chart methods in agreement.", "bear": "Returns on capital are still below the cost of it, spending and debt are rising ahead of the revenue, and the solvency screen flagged.", "split": "Management says the build will earn a 15% adjusted return. The reported numbers do not show it yet, and price is siding with management.", "settles": "The February 18 report and 2027 spending plan first. Then the second half of 2027, when most of that year's new revenue is due."}, {"id": "qcom-2026-12-20", "t": "QCOM", "n": "Qualcomm", "d": "2026-12-20", "v": "Early, not yet", "c": "Medium", "s": [1, 0, -1, 0], "w": ["Accumulating", "No edge", "Stretched", "Neutral"], "bull": "Data center revenue has started shipping, automotive nearly doubled over the year, and selling pressure is thinning out.", "bear": "The major trend is still down, operating margin just fell, and Apple's business is rolling off.", "split": "Value argues with itself. The model says the price pays for more than the plan, while peers make Qualcomm look like a handset company with the data center option thrown in.", "settles": "The February 3 report: data center revenue against management's $650 million floor, and whether chip margins steady."}, {"id": "swbi-2026-12-16", "t": "SWBI", "n": "Smith & Wesson", "d": "2026-12-16", "v": "Momentum, not investment", "c": "Medium", "s": [-1, 0, -1, 1], "w": ["Distribution", "Rangebound", "Stretched", "Tailwind"], "bull": "Background checks jumped in November, the company beat and raised its outlook, and it now owns Savage Arms.", "bear": "The price needs surge-level margins to last forever. The company has reached them in only three of the last ten years, each a buying rush.", "split": "Theme says demand is speeding up right now. The tape says large sellers are using that news to get out.", "settles": "December background checks in early January, then the report around March 4 with a full quarter of Savage in it."}, {"id": "hban-2026-12-11", "t": "HBAN", "n": "Huntington Bancshares", "d": "2026-12-11", "v": "Early, value-trap risk", "c": "Low", "s": [-1, -1, 1, -1], "w": ["Markdown", "Bearish", "Discount", "Headwind"], "bull": "The price asks for a lower return on equity than the bank is already earning, and liquidity covers uninsured deposits with room to spare.", "bear": "Troubled loans have risen four quarters in a row, guidance was cut in September, and a claimed data breach is under investigation and unverified.", "split": "One against three, so the system called a debate. Value could not be rebutted on arithmetic; the others disputed the timing.", "settles": "The outcome of the breach investigation, and fourth-quarter results on January 28."}, {"id": "stm-2026-12-09", "t": "STM", "n": "STMicroelectronics", "d": "2026-12-09", "v": "Early, not yet", "c": "Medium", "s": [-1, -1, -1, 1], "w": ["Markdown", "Bearish", "Demanding", "Tailwind"], "bull": "Orders are running at more than twice shipments, and data center revenue is guided to grow sharply in 2027.", "bear": "The stock is in a volume-backed decline, and its value still assumes profits near the last cycle's peak.", "split": "The order book against the price. Bookings, backlog and guidance all improved in October, and the stock kept falling.", "settles": "The January 28 report, when management has promised a 2027 data center figure."}];
+const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T = [['Tape', 'Volume is the effort behind a price. The tape lens asks whether the effort and the result match, and who is on the other side when they don’t.'], ['Chart', 'Structure. Where the trend turned, which levels held, and the price that would prove the read wrong.'], ['Value', 'The price is a claim about the future. This lens works out what the business must do to earn it, then asks how likely that is.'], ['Theme', 'What is pushing on the whole group. Every catalyst gets a time frame and odds, and the bad ones are listed too.']];
+const c = $('#c'), x = c.getContext('2d'), stage = $('#stage'); let W, H, D, rad, cur = 0, wipe = 1, prev = 0, touched = false, vis = true;
+let px = 0, py = 0, tx = 0, ty = 0, vx = 0;
+// one invented year of daily bars
+let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+const N = 96, B = []; { let p = 70; for (let i = 0; i < N; i++) { const u = i / N, drift = u < .3 ? -1.15 : u < .62 ? (rnd() - .5) * 1.2 + (38 - p) * .12 : u < .7 ? 1.7 : .62; const o = p, k = drift + (rnd() - .5) * 3.4; p = Math.max(30, p + k); const cl = p, hi = Math.max(o, cl) + rnd() * 1.9, lo = Math.min(o, cl) - rnd() * 1.9; let v = .3 + rnd() * .25 + Math.abs(k) * .06; if (u > .29 && u < .33) v += .45; if (u > .62 && u < .72) v += .4; B.push({ o, c: cl, h: hi, l: lo, v: Math.min(1, v) }); } }
+const lo = Math.min(...B.map(b => b.l)), hi = Math.max(...B.map(b => b.h));
+const X = i => W * .02 + (W * .96) * i / (N - 1), Y = p => H * .74 - (p - lo) / (hi - lo) * H * .42;
+const ma = n => B.map((_, i) => { const s = B.slice(Math.max(0, i - n + 1), i + 1); return s.reduce((a, b) => a + b.c, 0) / s.length; }), M1 = ma(9), M2 = ma(26);
+const line = (a, w, col, dash) => { x.beginPath(); a.forEach((p, i) => i ? x.lineTo(X(i), Y(p)) : x.moveTo(X(i), Y(p))); x.lineWidth = w; x.strokeStyle = col; x.setLineDash(dash || []); x.stroke(); x.setLineDash([]); };
+const say = (t, X0, Y0, al = 'center', s = Math.max(15, W / 100)) => { x.font = `500 ${s}px "Instrument Sans", Arial, sans-serif`; x.textAlign = al; t.split('\n').forEach((l, i) => { const w = x.measureText(l).width, l0 = al === 'center' ? X0 - w / 2 : al === 'right' ? X0 - w : X0; x.fillStyle = '#fff'; x.fillRect(l0 - 5, Y0 + i * s * 1.25 - s, w + 10, s * 1.35); x.fillStyle = '#000'; x.fillText(l, X0, Y0 + i * s * 1.25); }); };
+const bw = () => W * .96 / N * .62, k3 = i => Math.round(N * i);
+const layer = [
+  () => { // tape: volume as weight
+    const top = H * .42, base = Y(lo) + 26; x.fillStyle = '#000';
+    B.forEach((b, i) => { const h = b.v * H * .22; x.globalAlpha = b.c >= b.o ? 1 : .28; x.fillRect(X(i) - bw() / 2, base - h + 60, bw(), h); });
+    x.globalAlpha = 1; B.forEach((b, i) => { x.beginPath(); x.arc(X(i), Y(b.c), Math.max(1.2, b.v * b.v * W * .011), 0, 7); b.c >= b.o ? x.fill() : (x.lineWidth = 1.4, x.strokeStyle = '#000', x.stroke()); });
+    say('Heavy selling,\nprice stops falling', X(k3(.31)), Y(B[k3(.31)].c) - 70); say('Buyers show up\nin size', X(k3(.665)), Y(B[k3(.665)].c) - 84); say('Quiet. Nobody\nis in a hurry', X(k3(.48)), Y(B[k3(.48)].c) - 58);
+  },
+  () => { // chart: candles, averages, range
+    line(M2, 1.5, '#000', [2, 5]); line(M1, 1.5, '#000');
+    const r = B.slice(k3(.33), k3(.61)), t = Math.max(...r.map(b => b.h)), l = Math.min(...r.map(b => b.l)); x.strokeStyle = '#000'; x.lineWidth = 2;
+    for (const p of [t, l]) { x.beginPath(); x.moveTo(X(k3(.27)), Y(p)); x.lineTo(X(k3(.86)), Y(p)); x.stroke(); }
+    B.forEach((b, i) => { x.lineWidth = 1.2; x.beginPath(); x.moveTo(X(i), Y(b.h)); x.lineTo(X(i), Y(b.l)); x.stroke(); const a = Y(Math.max(b.o, b.c)), h = Math.max(1.5, Math.abs(Y(b.o) - Y(b.c))); x.fillStyle = b.c >= b.o ? '#fff' : '#000'; x.fillRect(X(i) - bw() / 2, a, bw(), h); x.strokeRect(X(i) - bw() / 2, a, bw(), h); });
+    say('Lower highs', X(k3(.16)), Y(B[k3(.16)].h) - 34); say('A range holds', X(k3(.46)), Y(t) - 16); say('The break', X(k3(.7)), Y(B[k3(.7)].h) - 40); say('Wrong below here', X(k3(.8)), Y(l) + 26);
+  },
+  () => { // value: what the price asks for against what is earned
+    const e = B.map((_, i) => 40 + i * .1), f = B.map((_, i) => 40 + i * .1 + Math.pow(Math.max(0, i - N * .4) / N, 1.4) * 16);
+    x.beginPath(); B.forEach((b, i) => i ? x.lineTo(X(i), Y(b.c)) : x.moveTo(X(i), Y(b.c))); for (let i = N - 1; i >= 0; i--) x.lineTo(X(i), Y(e[i])); x.closePath(); x.save(); x.clip(); x.lineWidth = 1.3; x.strokeStyle = '#000'; for (let i = -H; i < W; i += 9) { x.beginPath(); x.moveTo(i, H); x.lineTo(i + H, 0); x.stroke(); } x.restore();
+    x.fillStyle = '#000'; x.beginPath(); x.moveTo(X(0), H); e.forEach((p, i) => x.lineTo(X(i), Y(p))); x.lineTo(X(N - 1), H); x.fill(); line(B.map(b => b.c), 2.5, '#000'); line(f, 1.6, '#000', [6, 6]);
+    say('Hope', X(k3(.1)), Y((B[k3(.1)].c + e[9]) / 2) + 6, 'center'); say('Priced below\nwhat it earns', X(k3(.42)), Y(e[40]) - 46); say('What the price\nis asking for', X(k3(.84)), Y((B[k3(.84)].c + e[80]) / 2)); x.font = `500 ${Math.max(15, W / 100)}px "Instrument Sans", Arial`; x.fillStyle = '#fff'; x.textAlign = 'center'; for (const u of [.2, .5, .8]) x.fillText('What the business earns now', X(k3(u)), Y(e[0]) + 34);
+  },
+  t => { // theme: the current around the stock
+    x.lineWidth = 1.1; x.strokeStyle = '#000'; const sp = Math.max(20, W / 62);
+    for (let a = -1; a < W / sp + 1; a++) for (let b = 0; b < H / sp; b++) { const X0 = a * sp, Y0 = b * sp, u = X0 / W, w = u < .3 ? .5 : u < .6 ? .5 - (u - .3) * 2.6 : -.32; const an = w + Math.sin(Y0 * .008 + t * .5 + u * 5) * .4, ph = (t * .55 + ((a * 7 + b * 13) % 17) / 17) % 1, l = sp * .85; const q = X0 + Math.cos(an) * ph * sp, r = Y0 + Math.sin(an) * ph * sp; x.globalAlpha = Math.sin(ph * Math.PI) * .75; x.beginPath(); x.moveTo(q, r); x.lineTo(q + Math.cos(an) * l, r + Math.sin(an) * l); x.stroke(); }
+    x.globalAlpha = 1; line(B.map(b => b.c), 5, '#fff'); line(B.map(b => b.c), 3, '#000');
+    for (const [u, s, d] of [[.24, 'Sector guides down', -1], [.52, 'Orders turn', 1], [.74, 'Earnings call', 1], [.92, 'Next report', 0]]) { const i = Math.min(N - 1, k3(u)), y = Y(B[i].c); x.lineWidth = 1.5; x.beginPath(); x.moveTo(X(i), y); x.lineTo(X(i), y - 62); x.stroke(); x.beginPath(); x.arc(X(i), y, 8, 0, 7); x.fillStyle = d > 0 ? '#000' : '#fff'; x.fill(); x.lineWidth = 2.5; x.stroke(); say(s, X(i), y - 70, u > .9 ? 'right' : 'center'); }
+  }];
+const Z = 1.22;
+function glass(cx, cy, r, k, t, w) {
+  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.fillStyle = '#fff'; x.fillRect(cx - r, cy - r, r * 2, r * 2);
+  const put = k => { x.save(); x.translate(cx, cy); x.scale(Z, Z); x.translate(-cx, -cy); layer[k](t); x.restore(); };
+  if (w < 1) { put(prev); x.beginPath(); x.arc(cx, cy, r * w, 0, 7); x.clip(); x.fillStyle = '#fff'; x.fillRect(cx - r, cy - r, r * 2, r * 2); }
+  put(k); x.restore();
+  const g = x.createRadialGradient(cx - r * .2, cy - r * .3, r * .62, cx, cy, r); g.addColorStop(0, '#0000'); g.addColorStop(.86, '#0000000a'); g.addColorStop(1, '#00000057'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+  x.lineWidth = 5; x.strokeStyle = '#fff'; x.beginPath(); x.arc(cx, cy, r + 1, 0, 7); x.stroke(); x.lineWidth = 1; x.strokeStyle = '#777'; x.beginPath(); x.arc(cx, cy, r + 8, 0, 7); x.stroke();
+}
+function size() { W = stage.clientWidth; H = stage.clientHeight; D = Math.min(2, devicePixelRatio || 1); c.width = W * D; c.height = H * D; rad = Math.min(W * .4, H * .32, 340); if (!touched) { px = tx = W * (W < 700 ? .56 : .66); py = ty = H * .52; } if (calm) draw(0); }
+function draw(t) { x.setTransform(D, 0, 0, D, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); line(B.map(b => b.c), 2, '#8a8a8a'); glass(px, py, rad, cur, t, wipe); }
+let last = 0;
+function loop(now) { requestAnimationFrame(loop); if (!vis) return; const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now; if (!touched) { const u = .62 + .27 * Math.sin(t * .32 + .4), i = Math.round(u * (N - 1)); tx = X(i); ty = Y(M1[i]) - H * .02; } px += (tx - px) * Math.min(1, dt * (touched ? 14 : 2)); py += (ty - py) * Math.min(1, dt * (touched ? 14 : 2)); wipe = Math.min(1, wipe + dt * 2.6); draw(t); }
+const move = e => { const b = c.getBoundingClientRect(); touched = true; tx = e.clientX - b.left; ty = e.clientY - b.top; ty = Math.max(rad * .5, Math.min(H - 60, ty)); if (e.pointerType === 'touch') ty = Math.max(rad * .5, ty - 40); if (calm) { px = tx; py = ty; draw(0); } };
+stage.addEventListener('pointermove', e => { if (!e.target.closest('.dock, .top')) move(e); }); c.addEventListener('pointerdown', move);
+$('#tabs').innerHTML = T.map((t, i) => `<button type="button" id="t${i}">${t[0]}</button>`).join('');
+function lens(i) { if (i !== cur) { prev = cur; cur = i; wipe = calm ? 1 : 0; } document.querySelectorAll('#tabs button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('#tell').textContent = T[i][1]; if (calm && W) draw(0); }
+let auto = calm ? 0 : setInterval(() => lens((cur + 1) % 4), 5200);
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { clearInterval(auto); lens(+b.id[1]); } });
+c.addEventListener('click', () => { clearInterval(auto); lens((cur + 1) % 4); });
+addEventListener('keydown', e => { if (!vis || !/^Arrow(Left|Right)$/.test(e.key)) return; clearInterval(auto); lens((cur + (e.key === 'ArrowRight' ? 1 : 3)) % 4); });
+new ResizeObserver(size).observe(stage); size(); lens(0); new IntersectionObserver(e => vis = e[0].isIntersecting).observe(stage);
+if (!calm) requestAnimationFrame(loop); document.fonts?.ready.then(() => draw(0));
+window.__set = (i, u, v) => { clearInterval(auto); touched = true; lens(i); wipe = 1; px = tx = u * W; py = ty = v * H; draw(1); };
+
+// the overlap
+const rose = $('#rose'), P = [[0, -1], [1, 0], [0, 1], [-1, 0]], nm = ['Tape', 'Chart', 'Value', 'Theme'];
+rose.innerHTML = `<svg viewBox="-360 -360 720 720" role="img" id="svg">${P.map(p => `<circle r="205" style="--dx:${p[0] * 100}px;--dy:${p[1] * 100}px" stroke-width="2"/>`).join('')}${P.map((p, i) => `<text x="${p[0] * 236}" y="${p[1] * 236 - 4}">${nm[i]}</text><text class="st" x="${p[0] * 236}" y="${p[1] * 236 + 18}"></text>`).join('')}<g id="ver"></g></svg>`;
+const circ = [...rose.querySelectorAll('circle')], st = [...rose.querySelectorAll('.st')];
+const md = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+function list() { $('#pick').replaceChildren(...R.map((r, i) => { const b = document.createElement('button'), twin = R.some((q, k) => k !== i && q.t === r.t); b.type = 'button'; b.dataset.i = i; b.textContent = twin ? `${r.t} ${md(r.d)}` : r.t; b.setAttribute('aria-label', `${r.n}, ${md(r.d)}`); return b; })); }
+// break a verdict at its comma, then at words, so it fits the space where the circles cross
+const wrap = v => v.split(/(?<=,) /).flatMap(p => { const o = ['']; for (const q of p.split(' ')) { const l = o.at(-1); if (l && (l + ' ' + q).length > 15) o.push(q); else o[o.length - 1] = l ? l + ' ' + q : q; } return o; });
+let on = -1;
+function show(i) {
+  on = i; const r = R[i]; document.querySelectorAll('#pick button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  circ.forEach((c, k) => { c.setAttribute('fill', r.s[k] > 0 ? '#fff' : 'transparent'); c.setAttribute('stroke', r.s[k] > 0 ? 'none' : '#fff'); c.setAttribute('stroke-dasharray', r.s[k] < 0 ? '3 7' : ''); st[k].textContent = r.w[k]; });
+  const w = wrap(r.v); $('#ver').replaceChildren(...w.map((l, k) => { const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('class', 'ver'); t.setAttribute('y', 8 + (k - (w.length - 1) / 2) * 31); t.textContent = l; return t; }));
+  $('#svg').setAttribute('aria-label', `${r.n}: ${nm.map((n, k) => n + ' ' + r.w[k]).join(', ')}. ${r.v}.`);
+  const a = document.createElement('p'), b = document.createElement('p'); a.textContent = `${r.n}, ${new Date(r.d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}. ${r.split}`; b.textContent = 'What settles it: ' + r.settles; $('#why').replaceChildren(a, b);
+}
+$('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; picked = true; rose.classList.add('apart'); setTimeout(() => { show(+b.dataset.i); rose.classList.remove('apart'); }, calm ? 0 : 420); });
+const best = () => { const n = R.map(r => r.s.filter(v => v > 0).length); return n.indexOf(Math.max(...n)); }; // open on the report with the most lenses in favor
+list(); show(best());
+// the same file the Confluence page reads. If it is missing or its shape changed, the copy above stays
+async function refresh() {
+  try {
+    const d = await (await fetch('../confluence/data.json', { cache: 'no-cache' })).json();
+    const N = d.reports.slice(0, 10).map(r => { const l = nm.map(n => r.lenses.find(q => q.lens === n)); return { id: r.id, t: r.ticker, n: r.name, d: r.date, v: r.verdict, s: l.map(q => q.sign), w: l.map(q => q.state), split: r.split, settles: r.settles }; });
+    if (!N.length || !N.every(r => r.t && r.n && r.v && r.split && r.settles && /^\d{4}-\d\d-\d\d$/.test(r.d) && r.s.every(v => [-1, 0, 1].includes(v)))) return;
+    const keep = picked && N.findIndex(r => r.id === R[on].id); R = N; list(); show(keep > 0 || keep === 0 ? keep : best());
+  } catch (e) {}
+}
+let picked = false; refresh();
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { rose.classList.remove('apart'); o.disconnect(); } }, { threshold: .55 }).observe(rose); if (calm) rose.classList.remove('apart');
+}
+</script>
+</body></html>
