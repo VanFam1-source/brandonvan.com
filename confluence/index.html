@@ -215,7 +215,7 @@ footer p { margin: 0 0 10px; max-width: 75ch; }
     $('reports-note').textContent = `Value objected in ${against} of them. Open one to read both sides.`;
     $('reports').replaceChildren(...list.map(r => {
       const d = el('details', 'rep', el('summary', '',
-        el('div', '', el('b', '', r.name), el('small', '', `${r.verdict}, ${day(r.date)}`)),
+        el('div', '', el('b', '', `$${r.ticker} ${r.name}`), el('small', '', `${r.verdict}, ${day(r.date)}`)),
         ...r.lenses.map(l => el('div', 'lens ' + (l.sign > 0 ? 'pos' : l.sign < 0 ? 'neg' : 'mid'), el('span', '', l.lens), l.state))),
         el('div', 'text', ...[['For', r.bull, 'f'], ['Against', r.bear, 'a'], ['Where the lenses split', r.split],
           ['What settles it', r.settles], ['Confidence', r.confidence]].map(([h, t, c]) => el('div', '', el('h3', c, h), el('p', '', t)))));
