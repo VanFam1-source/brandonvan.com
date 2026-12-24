@@ -225,12 +225,13 @@ function next() {
     const s = Math.floor((+d + at(r) * 6e4 - now) / 1000); put($('#clk'), `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`); put($('#now'), `until the next run: ${r[0]}, ${i ? d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long' }) : 'today'} at ${hm(at(r))} ${r[1] < 12 ? 'AM' : 'PM'}`); return;
   }
 }
-let t0 = 0, playing = false;
-const step = n => { if (!playing) return; const t = (n - t0) / 1000; day(t); if (t < END) requestAnimationFrame(step); else playing = false; };
-const play = () => { t0 = performance.now(); if (!playing) { playing = true; requestAnimationFrame(step); } };
+let t0 = null, playing = false;
+// time starts at the first frame drawn: a frame's own time can be earlier than the moment play was asked for
+const step = n => { if (!playing) return; t0 ??= n; const t = Math.max(0, (n - t0) / 1000); playing = t < END; if (playing) requestAnimationFrame(step); day(t); };
+const play = () => { t0 = null; if (!playing) { playing = true; requestAnimationFrame(step); } };
 setInterval(() => { if (!playing && begun) next(); }, 1000);
 let begun = calm; day(calm ? END : 0); $('#again').hidden = calm; $('#again').addEventListener('click', play);
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting && !calm) { begun = true; play(); o.disconnect(); } }, { threshold: .35 }).observe($('#runs'));
+new IntersectionObserver((e, o) => { if (e.some(q => q.isIntersecting) && !calm) { begun = true; play(); o.disconnect(); } }, { threshold: .35 }).observe($('#runs'));
 // the newest day in the log on which every run left a line
 function log(feed) {
   const days = [...new Set(feed.map(f => f.at.slice(0, 10)))].sort().reverse();
