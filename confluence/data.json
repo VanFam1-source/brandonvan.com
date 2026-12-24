@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:13:17-06:00",
+ "updated": "2026-12-24T12:12:35-06:00",
  "heldAsOf": "2026-12-23",
  "names": [
   {
@@ -188,6 +188,12 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-24T12:00:00-06:00",
+   "kind": "line",
+   "source": "Midday themes",
+   "text": "Semiconductor and Supply trailed the market as a group."
+  },
   {
    "at": "2026-12-24T09:00:00-06:00",
    "kind": "line",
