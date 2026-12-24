@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:13:16-06:00",
+ "updated": "2026-12-24T09:13:17-06:00",
  "heldAsOf": "2026-12-23",
  "names": [
   {
@@ -100,12 +100,18 @@
   {
    "ticker": "SPCX",
    "name": "SpaceX",
-   "status": "held"
+   "status": "held",
+   "date": "2026-12-23",
+   "verdict": "Momentum, not investment",
+   "report": "spcx-2026-12-23"
   },
   {
    "ticker": "AMZN",
    "name": "Amazon",
-   "status": "held"
+   "status": "held",
+   "date": "2026-12-23",
+   "verdict": "Momentum, not investment",
+   "report": "amzn-2026-12-23"
   },
   {
    "ticker": "CTS",
@@ -124,8 +130,7 @@
    "name": "Smith & Wesson",
    "status": "watching",
    "date": "2026-12-16",
-   "verdict": "Momentum, not investment",
-   "report": "swbi-2026-12-16"
+   "verdict": "Momentum, not investment"
   },
   {
    "ticker": "SILC",
@@ -151,8 +156,7 @@
    "name": "STMicroelectronics",
    "status": "watching",
    "date": "2026-12-09",
-   "verdict": "Early, not yet",
-   "report": "stm-2026-12-09"
+   "verdict": "Early, not yet"
   },
   {
    "ticker": "NVDA",
@@ -184,6 +188,33 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-24T09:00:00-06:00",
+   "kind": "line",
+   "source": "Opening read",
+   "text": "Most groups opened higher. Leading the market: Robotics and AI, Solar, and Software. Trailing it: Metals and Mining, Homebuilders, and Regional Banks."
+  },
+  {
+   "at": "2026-12-23T23:37:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "SpaceX finished. Momentum, not investment.",
+   "report": "spcx-2026-12-23"
+  },
+  {
+   "at": "2026-12-23T23:36:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Amazon finished. Momentum, not investment.",
+   "report": "amzn-2026-12-23"
+  },
+  {
+   "at": "2026-12-23T23:36:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Tesla finished. No confluence.",
+   "report": "tsla-2026-12-23"
+  },
   {
    "at": "2026-12-23T16:58:00-06:00",
    "kind": "heyboss",
@@ -454,8 +485,7 @@
    "at": "2026-12-16T19:37:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Smith & Wesson finished. Momentum, not investment.",
-   "report": "swbi-2026-12-16"
+   "text": "Smith & Wesson finished. Momentum, not investment."
   },
   {
    "at": "2026-12-16T16:55:00-06:00",
@@ -489,6 +519,126 @@
   }
  ],
  "reports": [
+  {
+   "id": "spcx-2026-12-23",
+   "ticker": "SPCX",
+   "name": "Space Exploration Technologies",
+   "date": "2026-12-23",
+   "verdict": "Momentum, not investment",
+   "confidence": "Low",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "No signal",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Tailwind",
+     "sign": 1
+    }
+   ],
+   "bull": "Revenue is growing at a rate with few precedents, the December share unlock was absorbed on rising volume, and Starship just completed its first full recovery.",
+   "bear": "Spending runs far ahead of cash coming in, new debt is expensive, and the largest computing customers are reported to be able to leave on short notice.",
+   "split": "Theme sees contracted growth arriving on schedule. Value sees that same growth as the only thing holding up the price. The chart sits just under the level where it would have to pick a side.",
+   "settles": "The January 19 report: fourth-quarter revenue, whether the first-quarter guide holds, and the first 2027 spending and funding numbers. The value model could not run on so short a public record, which helps cap confidence at low.",
+   "confirm": {
+    "bull": 156.97,
+    "bear": 141.52,
+    "volume": false
+   }
+  },
+  {
+   "id": "amzn-2026-12-23",
+   "ticker": "AMZN",
+   "name": "Amazon.com",
+   "date": "2026-12-23",
+   "verdict": "Momentum, not investment",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Early markup",
+     "sign": 1
+    },
+    {
+     "lens": "Chart",
+     "state": "Bullish",
+     "sign": 1
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Tailwind",
+     "sign": 1
+    }
+   ],
+   "bull": "AWS grew 39.3% last quarter, its sixth speedup in a row, and the stock just pushed out of a base that took four months to build.",
+   "bear": "Free cash flow has turned negative as spending climbs, management plans to spend meaningfully more in 2027, and the breakout came on light holiday volume.",
+   "split": "Value against everything else. Chart, tape and theme lean constructive, while the model says the price needs more than management's own targets would deliver.",
+   "settles": "The February 4 report: operating income against guidance, whether AWS holds its pace, and the 2027 spending number.",
+   "facts": [
+    "39.3%"
+   ],
+   "confirm": {
+    "bull": 275.66,
+    "bear": 245.56,
+    "volume": true
+   }
+  },
+  {
+   "id": "tsla-2026-12-23",
+   "ticker": "TSLA",
+   "name": "Tesla",
+   "date": "2026-12-23",
+   "verdict": "No confluence",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "No signal",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Neutral",
+     "sign": 0
+    }
+   ],
+   "bull": "Buyers have defended the recent lows on heavy volume, European Union member states backed supervised self-driving in December, and robotaxi service has reached six cities.",
+   "bear": "Returns on capital are below the cost of it, operating margins are thin, spending is set to climb, and a federal safety audit of the Cybercab is still open.",
+   "split": "Value against the market. The model cannot reach the price from the business Tesla reports today. The rest is a bet on robotaxis and Optimus, which have no reported revenue yet.",
+   "settles": "Fourth-quarter deliveries in early January, then the January 27 report: 2027 spending, and any first figure for robotaxi revenue or cost per mile.",
+   "confirm": {
+    "bull": 410.09,
+    "bear": 343.6,
+    "volume": true
+   }
+  },
   {
    "id": "mitk-2026-12-23",
    "ticker": "MITK",
@@ -766,123 +916,6 @@
    "confirm": {
     "bull": 185.59,
     "bear": 142.89,
-    "volume": false
-   }
-  },
-  {
-   "id": "swbi-2026-12-16",
-   "ticker": "SWBI",
-   "name": "Smith & Wesson Brands",
-   "date": "2026-12-16",
-   "verdict": "Momentum, not investment",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Distribution",
-     "sign": -1
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "Background checks jumped in November, the company beat and raised its outlook, and it now owns Savage Arms.",
-   "bear": "The price needs surge-level margins to last forever. The company has reached them in only three of the last ten years, each a buying rush.",
-   "split": "Theme says demand is speeding up right now. The tape says large sellers are using that news to get out.",
-   "settles": "December background checks in early January, then the report around March 4 with a full quarter of Savage in it.",
-   "confirm": {
-    "bull": 17.87,
-    "bear": 14.54,
-    "volume": true
-   }
-  },
-  {
-   "id": "hban-2026-12-11",
-   "ticker": "HBAN",
-   "name": "Huntington Bancshares",
-   "date": "2026-12-11",
-   "verdict": "Early, value-trap risk",
-   "confidence": "Low",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Markdown",
-     "sign": -1
-    },
-    {
-     "lens": "Chart",
-     "state": "Bearish",
-     "sign": -1
-    },
-    {
-     "lens": "Value",
-     "state": "Discount",
-     "sign": 1
-    },
-    {
-     "lens": "Theme",
-     "state": "Headwind",
-     "sign": -1
-    }
-   ],
-   "bull": "The price asks for a lower return on equity than the bank is already earning, and liquidity covers uninsured deposits with room to spare.",
-   "bear": "Troubled loans have risen four quarters in a row, guidance was cut in September, and a claimed data breach is under investigation and unverified.",
-   "split": "One against three, so the system called a debate. Value could not be rebutted on arithmetic; the others disputed the timing.",
-   "settles": "The outcome of the breach investigation, and fourth-quarter results on January 28.",
-   "confirm": {
-    "bull": 14.68,
-    "bear": 12.59,
-    "volume": false
-   }
-  },
-  {
-   "id": "stm-2026-12-09",
-   "ticker": "STM",
-   "name": "STMicroelectronics",
-   "date": "2026-12-09",
-   "verdict": "Early, not yet",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Markdown",
-     "sign": -1
-    },
-    {
-     "lens": "Chart",
-     "state": "Bearish",
-     "sign": -1
-    },
-    {
-     "lens": "Value",
-     "state": "Demanding",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "Orders are running at more than twice shipments, and data center revenue is guided to grow sharply in 2027.",
-   "bear": "The stock is in a volume-backed decline, and its value still assumes profits near the last cycle's peak.",
-   "split": "The order book against the price. Bookings, backlog and guidance all improved in October, and the stock kept falling.",
-   "settles": "The January 28 report, when management has promised a 2027 data center figure.",
-   "confirm": {
-    "bull": 48.2,
-    "bear": 37.03,
     "volume": false
    }
   }
