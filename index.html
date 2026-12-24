@@ -40,6 +40,26 @@ li a { display: block; margin: -15px 0; padding: 15px 0; color: #fff; text-decor
 li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 li .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 16px 32px; align-items: center; }
 .game video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; background: #000; }
+/* GitHub's contribution grid, in the greens of its own dark theme. */
+#github { margin-bottom: 48px; border: solid var(--line); border-width: 1px 0; }
+#github summary { padding: 15px 0; font-size: 22px; line-height: 1.35; cursor: pointer; list-style: none; }
+#github summary::-webkit-details-marker { display: none; }
+#github summary::after { content: "+"; float: right; }
+#github[open] summary::after { content: "\2212"; }
+#github summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.commits { padding: 4px 0 24px; }
+.commits p { margin: 0; }
+.scroll { margin: 16px 0; overflow-x: auto; }
+#c-grid { display: grid; grid-template-columns: 29px; grid-template-rows: 20px repeat(7, 11px); grid-auto-columns: minmax(10px, 1fr); gap: 3px; min-width: 720px; font-size: 12px; line-height: 11px; color: var(--dim); }
+#c-grid span { white-space: nowrap; }
+#c-grid i, #c-key i { border-radius: 2px; background: #161b22; outline: 1px solid rgb(255 255 255 / .05); outline-offset: -1px; }
+#c-grid i:hover { outline-color: #fff; }
+i.l1 { background: #0e4429 !important; } i.l2 { background: #006d32 !important; } i.l3 { background: #26a641 !important; } i.l4 { background: #39d353 !important; }
+.c-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.c-foot a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+#c-key { display: flex; align-items: center; gap: 4px; color: var(--dim); font-size: 14px; }
+#c-key[hidden] { display: none; }
+#c-key i { width: 11px; height: 11px; }
 .pair { display: flex; gap: clamp(28px, 6vw, 48px); border-bottom: 1px solid var(--line); }
 .pair li { border: 0; }
 @view-transition { navigation: auto; }
@@ -100,6 +120,14 @@ li .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr)
 </section>
 
 <section id="ai" aria-labelledby="b-ai" hidden>
+<details id="github">
+<summary>GitHub</summary>
+<div class="commits">
+<p id="c-total">Loading the latest commits.</p>
+<div class="scroll" id="c-scroll" tabindex="0" role="group" aria-label="Contribution grid"><div id="c-grid" hidden></div></div>
+<div class="c-foot"><a href="https://github.com/VanFam1-source">github.com/VanFam1-source</a><p id="c-key" aria-hidden="true" hidden>Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</p></div>
+</div>
+</details>
 <h2>Tools I'm using</h2>
 <ul class="tools">
 <li>Claude, Claude Code &amp; Projects</li>
@@ -178,6 +206,52 @@ li .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr)
   const fromHash = () => show(location.hash.slice(1));
   addEventListener('hashchange', fromHash);
   fromHash();
+}
+{
+  // An hourly job in this repository copies the public calendar from GitHub to the "contributions" branch.
+  const SOURCE = 'https://raw.githubusercontent.com/VanFam1-source/brandonvan.com/contributions/contributions.json';
+  const $ = id => document.getElementById(id);
+  const label = (date, o) => new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
+  const count = n => `${n.toLocaleString('en-US')} contribution${n === 1 ? '' : 's'}`;
+
+  function draw({ total, days }) {
+    const nodes = [];
+    const put = (tag, row, col, text) => {
+      const n = document.createElement(tag);
+      n.style.gridArea = `${row} / ${col}`;
+      if (text) n.textContent = text;
+      nodes.push(n);
+      return n;
+    };
+    for (const [row, name] of [[3, 'Mon'], [5, 'Wed'], [7, 'Fri']]) put('span', row, 1, name);
+    // Weeks start on Sunday, and each month is named above the first week that starts in it.
+    let month = '', last = -9;
+    days.forEach(([date, n, level], i) => {
+      const day = new Date(date + 'T12:00:00Z').getUTCDay(), col = 2 + Math.floor((i + new Date(days[0][0] + 'T12:00:00Z').getUTCDay()) / 7);
+      if (day === 0 && date.slice(0, 7) !== month) {
+        month = date.slice(0, 7);
+        if (col - last > 1) { put('span', 1, col, label(date, { month: 'short' })); last = col; }
+      }
+      const cell = put('i', day + 2, col);
+      if (level) cell.className = 'l' + Number(level);
+      cell.title = `${n ? count(n) : 'No contributions'} on ${label(date, { month: 'long', day: 'numeric' })}`;
+    });
+    $('c-grid').replaceChildren(...nodes);
+    $('c-total').textContent = `${count(total)} in the last year`;
+    $('c-grid').hidden = $('c-key').hidden = false;
+    $('c-scroll').scrollLeft = 9999;
+  }
+
+  $('github').addEventListener('toggle', async () => {
+    if (!$('github').open) return;
+    try {
+      const res = await fetch(SOURCE, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      draw(await res.json());
+    } catch (e) {
+      if ($('c-grid').hidden) $('c-total').textContent = 'The grid did not load. The link below has the latest.';
+    }
+  });
 }
 </script>
 </body>
