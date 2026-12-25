@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T17:12:51-06:00",
- "heldAsOf": "2026-12-23",
+ "updated": "2026-12-25T09:12:50-06:00",
+ "heldAsOf": "2026-12-25",
  "names": [
   {
    "ticker": "MU",
@@ -113,6 +113,20 @@
    "report": "amzn-2026-12-23"
   },
   {
+   "ticker": "STM",
+   "name": "STMicroelectronics",
+   "status": "held",
+   "date": "2026-12-09",
+   "verdict": "Early, not yet"
+  },
+  {
+   "ticker": "NVT",
+   "name": "nVent Electric",
+   "status": "held",
+   "date": "2026-08-03",
+   "verdict": "Momentum, not investment"
+  },
+  {
    "ticker": "CTS",
    "name": "CTS",
    "status": "watching",
@@ -149,13 +163,6 @@
    "status": "watching",
    "date": "2026-09-22",
    "verdict": "Momentum, not investment"
-  },
-  {
-   "ticker": "STM",
-   "name": "STMicroelectronics",
-   "status": "watching",
-   "date": "2026-12-09",
-   "verdict": "Early, not yet"
   },
   {
    "ticker": "NVDA",
