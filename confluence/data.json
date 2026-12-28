@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:12:46-06:00",
+ "updated": "2026-12-28T17:12:52-06:00",
  "heldAsOf": "2026-12-25",
  "names": [
   {
@@ -193,6 +193,43 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-28T16:56:00-06:00",
+   "kind": "heyboss",
+   "title": "2 things worth your attention today",
+   "market": "Most groups fell in thin holiday volume. Consumer staples and energy led from the open through midday; China internet and robotics lagged. Semiconductors opened lower and recovered only part of it. The cause: the President will let the AI chip export bill become law unsigned, and Beijing is threatening to answer on minerals.",
+   "items": [
+    {
+     "head": "$RKLB, down, held, with the defense and space names",
+     "why": "Opened lower and closed near its low. I found no fresh filing; coverage is recycling another delay to the Neutron rocket and heavy share issuance after the Iridium deal. The whole defense list closed weak, so this reads as group selling into year-end, not a Rocket Lab story. Cuts the other way: volume was light, and a record launch year and the backlog are intact.",
+     "ask": [
+      "Is the Neutron delay already priced, or is more dilution coming?",
+      "Is there a budget headline behind the defense selling?"
+     ]
+    },
+    {
+     "head": "$GFS, up, not held",
+     "why": "GlobalFoundries closed near its high while the chip group fell. No company news found. My inference: a trusted US chip foundry looks like a beneficiary of tighter China chip curbs. Cuts the other way: volume was only average, and one day against the group is thin evidence.",
+     "ask": [
+      "Did Intel rise for the same reason?",
+      "Is there a new government foundry award?"
+     ]
+    }
+   ],
+   "passed": "$USAR, up on the mineral retaliation headlines, cause known. $ADTN, held, weak close, no news."
+  },
+  {
+   "at": "2026-12-28T16:40:00-06:00",
+   "kind": "line",
+   "source": "Close strength",
+   "text": "No name on the list met the bar for a strong or weak close."
+  },
+  {
+   "at": "2026-12-28T16:30:00-06:00",
+   "kind": "line",
+   "source": "Trend scan",
+   "text": "Flagged for a closer look: $USAR, $CIFR, $ONDS and $INTC."
+  },
   {
    "at": "2026-12-28T12:00:00-06:00",
    "kind": "line",
