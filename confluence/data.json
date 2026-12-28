@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:12:43-06:00",
+ "updated": "2026-12-28T09:12:51-06:00",
  "heldAsOf": "2026-12-25",
  "names": [
   {
@@ -59,8 +59,7 @@
    "name": "Akamai",
    "status": "held",
    "date": "2026-12-20",
-   "verdict": "Momentum, not investment",
-   "report": "akam-2026-12-20"
+   "verdict": "Momentum, not investment"
   },
   {
    "ticker": "NOK",
@@ -194,6 +193,19 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-28T09:00:00-06:00",
+   "kind": "line",
+   "source": "Opening read",
+   "text": "Most groups opened lower. Leading the market: Retail, Energy and Consumer Staples. Trailing it: China Internet, Robotics and AI, and Gold Miners."
+  },
+  {
+   "at": "2026-12-27T16:36:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Tenable finished. Momentum, not investment.",
+   "report": "tenb-2026-12-27"
+  },
   {
    "at": "2026-12-25T17:06:00-06:00",
    "kind": "line",
@@ -480,8 +492,7 @@
    "at": "2026-12-20T23:23:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Akamai finished. Momentum, not investment.",
-   "report": "akam-2026-12-20"
+   "text": "Akamai finished. Momentum, not investment."
   },
   {
    "at": "2026-12-20T23:22:00-06:00",
@@ -594,6 +605,45 @@
   }
  ],
  "reports": [
+  {
+   "id": "tenb-2026-12-27",
+   "ticker": "TENB",
+   "name": "Tenable Holdings",
+   "date": "2026-12-27",
+   "verdict": "Momentum, not investment",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Late markup",
+     "sign": 1
+    },
+    {
+     "lens": "Chart",
+     "state": "Bullish",
+     "sign": 1
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Tailwind",
+     "sign": 1
+    }
+   ],
+   "bull": "Vulnerabilities found by AI are lifting demand, the main platform now makes up more than half of new business, and free cash flow is growing.",
+   "bear": "A large share of that cash flow is offset by stock pay, both co-chief executives sold shares in recent weeks, and management would not commit to a growth number for next year.",
+   "split": "Tape, chart and theme say the advance is intact. Value says the answer depends on whether stock pay counts as a cost. If it does, the price needs growth the guidance does not show.",
+   "settles": "The February 3 report: the first 2027 growth guide, whether bookings keep speeding up, and stock pay as a share of revenue.",
+   "confirm": {
+    "bull": 58.93,
+    "bear": 49.71,
+    "volume": true
+   }
+  },
   {
    "id": "four-2026-12-24",
    "ticker": "FOUR",
@@ -945,49 +995,6 @@
    "confirm": {
     "bull": 8.45,
     "bear": 7.36,
-    "volume": true
-   }
-  },
-  {
-   "id": "akam-2026-12-20",
-   "ticker": "AKAM",
-   "name": "Akamai Technologies",
-   "date": "2026-12-20",
-   "verdict": "Momentum, not investment",
-   "confidence": "Low",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Markup",
-     "sign": 1
-    },
-    {
-     "lens": "Chart",
-     "state": "Bullish",
-     "sign": 1
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "Akamai has signed more than $14 billion of multiyear cloud infrastructure commitments, and the chart broke out with all three chart methods in agreement.",
-   "bear": "Returns on capital are still below the cost of it, spending and debt are rising ahead of the revenue, and the solvency screen flagged.",
-   "split": "Management says the build will earn a 15% adjusted return. The reported numbers do not show it yet, and price is siding with management.",
-   "settles": "The February 18 report and 2027 spending plan first. Then the second half of 2027, when most of that year's new revenue is due.",
-   "facts": [
-    "$14 billion",
-    "15%"
-   ],
-   "confirm": {
-    "bull": 121.41,
-    "bear": 105.44,
     "volume": true
    }
   }
