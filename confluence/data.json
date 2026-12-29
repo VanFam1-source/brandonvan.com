@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:12:52-06:00",
+ "updated": "2026-12-29T09:12:35-06:00",
  "heldAsOf": "2026-12-25",
  "names": [
   {
@@ -193,6 +193,12 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-29T09:00:00-06:00",
+   "kind": "line",
+   "source": "Opening read",
+   "text": "Groups opened mixed. Leading the market: Uranium and Nuclear, Solar, and Oil and Gas E&P. Trailing it: China Internet, Semiconductors and Airlines."
+  },
   {
    "at": "2026-12-28T16:56:00-06:00",
    "kind": "heyboss",
