@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:12:35-06:00",
+ "updated": "2026-12-29T12:12:40-06:00",
  "heldAsOf": "2026-12-25",
  "names": [
   {
@@ -193,6 +193,12 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-29T12:00:00-06:00",
+   "kind": "line",
+   "source": "Midday themes",
+   "text": "Cybersecurity beat the market as a group. Semiconductor and Supply trailed the market as a group."
+  },
   {
    "at": "2026-12-29T09:00:00-06:00",
    "kind": "line",
