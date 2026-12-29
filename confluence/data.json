@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:12:40-06:00",
+ "updated": "2026-12-29T17:13:06-06:00",
  "heldAsOf": "2026-12-25",
  "names": [
   {
@@ -66,8 +66,7 @@
    "name": "Nokia",
    "status": "held",
    "date": "2026-12-20",
-   "verdict": "Early, not yet",
-   "report": "nok-2026-12-20"
+   "verdict": "Early, not yet"
   },
   {
    "ticker": "QCOM",
@@ -193,6 +192,57 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-29T16:55:00-06:00",
+   "kind": "heyboss",
+   "title": "2 things worth your attention today",
+   "market": "The market slipped on thin holiday volume. Half the groups were up at the open and only a few by noon. Oil and gas producers and cybersecurity led all day; semiconductors and gold miners were weak from the start. Defense led early and gave it all back.",
+   "items": [
+    {
+     "head": "$MU, down, held",
+     "why": "Fell with semiconductors all day and closed at its low. The cause: the Pentagon took the Chinese memory maker CXMT off its military list, which the market reads as a fourth supplier that gives buyers pricing leverage. Several pieces calling a peak in the memory cycle added to it. Cuts the other way: volume was light, so this is drift, not capitulation, and contracts reportedly cover most of next year's output.",
+     "ask": [
+      "Does CXMT actually qualify with the big cloud companies, and when?",
+      "Where does the stock find support?"
+     ]
+    },
+    {
+     "head": "$AKAM, up, held, with the cybersecurity names",
+     "why": "Every name in the theme was up at noon and closed near its high, $S, $RPD and $FFIV among them. No company news on Akamai; the buying is across the sector, on worry about AI-driven attacks. My inference: year-end positioning into one of the year's best tech groups. Cuts the other way: the tape was thin, and a theme that rises without a catalyst tends to fade on the first down day. $MITK, held, rode along.",
+     "ask": [
+      "Is Akamai's move about security, or is it caught up in the theme?",
+      "Does the group hold its breakout on normal volume?"
+     ]
+    }
+   ],
+   "passed": "$IONQ, up on joining a midcap index, cause known. $RKLB, held, gave back an early gain, no cause found. $MAAS, down hard, thin float. $USAR, up with rare earths."
+  },
+  {
+   "at": "2026-12-29T16:40:00-06:00",
+   "kind": "line",
+   "source": "Close strength",
+   "text": "No name on the list met the bar for a strong or weak close."
+  },
+  {
+   "at": "2026-12-29T16:30:00-06:00",
+   "kind": "line",
+   "source": "Trend scan",
+   "text": "Flagged for a closer look: $MAAS, $IONQ, $CIFR, $USAR and $ANT."
+  },
+  {
+   "at": "2026-12-29T15:12:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Universal Technical Institute finished. Momentum, not investment.",
+   "report": "uti-2026-12-29"
+  },
+  {
+   "at": "2026-12-29T14:49:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Lincoln Educational Services finished. Momentum, not investment.",
+   "report": "linc-2026-12-29"
+  },
   {
    "at": "2026-12-29T12:00:00-06:00",
    "kind": "line",
@@ -440,8 +490,7 @@
    "at": "2026-12-22T19:59:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Celsius Holdings finished. Momentum, not investment.",
-   "report": "celh-2026-12-22"
+   "text": "Celsius Holdings finished. Momentum, not investment."
   },
   {
    "at": "2026-12-22T16:55:00-06:00",
@@ -540,8 +589,7 @@
    "at": "2026-12-20T23:24:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Nokia finished. Early, not yet.",
-   "report": "nok-2026-12-20"
+   "text": "Nokia finished. Early, not yet."
   },
   {
    "at": "2026-12-20T23:23:00-06:00",
@@ -660,6 +708,84 @@
   }
  ],
  "reports": [
+  {
+   "id": "uti-2026-12-29",
+   "ticker": "UTI",
+   "name": "Universal Technical Institute",
+   "date": "2026-12-29",
+   "verdict": "Momentum, not investment",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Accumulating",
+     "sign": 1
+    },
+    {
+     "lens": "Chart",
+     "state": "Bullish",
+     "sign": 1
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Headwind",
+     "sign": -1
+    }
+   ],
+   "bull": "The stock built a base after two selloffs, an investment firm with a board seat bought heavily in December, and management kept its long-term targets.",
+   "bear": "Guidance has been reset twice in four months, next year's profit is guided to about zero while new campuses are built, and the rally is still running against a falling long-term trend.",
+   "split": "Tape and chart say buyers are in control. Value cannot reach the price in any scenario it tried. The question is what the new campuses will earn.",
+   "settles": "The February 3 report: new student starts, and how many of the missed high school students were won back. The fuller answer comes with the fall 2027 class, reported in November.",
+   "confirm": {
+    "bull": 30.59,
+    "bear": 27.06,
+    "volume": true
+   }
+  },
+  {
+   "id": "linc-2026-12-29",
+   "ticker": "LINC",
+   "name": "Lincoln Educational Services",
+   "date": "2026-12-29",
+   "verdict": "Momentum, not investment",
+   "confidence": "Low",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Accumulating",
+     "sign": 1
+    },
+    {
+     "lens": "Chart",
+     "state": "Bullish",
+     "sign": 1
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Tailwind",
+     "sign": 1
+    }
+   ],
+   "bull": "New student starts recovered strongly last quarter, management raised its revenue guide, and demand for skilled trades is growing.",
+   "bear": "The price already needs nearly all of the company's 2030 targets, the higher revenue guide did not lift the profit guide, and the latest breakout came on light volume.",
+   "split": "Value against chart and theme. The recovery looks real, but at the returns the company has earned so far, the model lands below the price. Chart and tape also disagree on whether the breakout counts.",
+   "settles": "The February 22 report and the first 2027 guide: whether profit margin starts to climb while student starts keep growing.",
+   "confirm": {
+    "bull": 28.52,
+    "bear": 22.52,
+    "volume": true
+   }
+  },
   {
    "id": "tenb-2026-12-27",
    "ticker": "TENB",
@@ -972,84 +1098,6 @@
    "confirm": {
     "bull": 7.98,
     "bear": 5.99,
-    "volume": true
-   }
-  },
-  {
-   "id": "celh-2026-12-22",
-   "ticker": "CELH",
-   "name": "Celsius Holdings",
-   "date": "2026-12-22",
-   "verdict": "Momentum, not investment",
-   "confidence": "Low",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Accumulating",
-     "sign": 1
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Neutral",
-     "sign": 0
-    }
-   ],
-   "bull": "The chart has repaired since August, and Alani Nu is growing fast now that it moves through PepsiCo's delivery system.",
-   "bear": "The namesake Celsius brand is still shrinking, sellers have met the last two pushes higher, and the price already asks for more profit growth than analysts expect.",
-   "split": "Chart and tape say buyers have been in control since August. Value says the recovery is already paid for.",
-   "settles": "The fourth-quarter report, expected around February 25: whether Celsius brand sales stop falling and gross margin holds. An accounting screen fired because of the Alani Nu acquisition, which caps confidence at low.",
-   "confirm": {
-    "bull": 37.67,
-    "bear": 31.36,
-    "volume": true
-   }
-  },
-  {
-   "id": "nok-2026-12-20",
-   "ticker": "NOK",
-   "name": "Nokia",
-   "date": "2026-12-20",
-   "verdict": "Early, not yet",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Unconfirmed",
-     "sign": 0
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Neutral",
-     "sign": 0
-    }
-   ],
-   "bull": "Optical and IP networking demand is ahead of supply, AI and cloud orders more than doubled, and a base is forming in the chart.",
-   "bear": "Cash is not following profit. Management cut its cash conversion guide while inventory climbed and restructuring ran on.",
-   "split": "Profit against cash. The income statement says earnings are turning up; the cash flow statement has not agreed yet.",
-   "settles": "The January 28 report. Fourth-quarter free cash flow and the first 2027 guidance on cash and margin decide it.",
-   "confirm": {
-    "bull": 8.45,
-    "bear": 7.36,
     "volume": true
    }
   }
