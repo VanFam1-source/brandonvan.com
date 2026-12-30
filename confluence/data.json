@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:12:44-06:00",
+ "updated": "2026-12-30T17:12:52-06:00",
  "heldAsOf": "2026-12-30",
  "names": [
   {
@@ -191,6 +191,43 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-30T16:56:00-06:00",
+   "kind": "heyboss",
+   "title": "2 things worth your attention today",
+   "market": "Every sector closed lower. Fed minutes showed almost all officials expecting further rate hikes, and only a few groups were up at noon. Cybersecurity and software led at the open, at noon and at the close; metals and uranium lagged all day.",
+   "items": [
+    {
+     "head": "$MITK and $AKAM, up, held, with the cybersecurity names again",
+     "why": "Yesterday's buying had no catalyst; now it does. Google disclosed that a hacker copied code from two Gemini models and the FBI is investigating, and the group gapped up and kept running against a falling market. $S reached a one-year high and $AVPT an all-time high, both on heavy volume. Mitek rode along again. Cuts the other way: Akamai gave back much of its early gain and had the weakest close in the group two days running, and after a strong December for security stocks the trade is crowded.",
+     "ask": [
+      "Is Akamai's fade a sign that it trades as a content delivery company, not a security one?",
+      "Does Mitek hold on the group's first down day?"
+     ]
+    },
+    {
+     "head": "$CRWV, $IREN, $WULF and $CIFR, down, not held",
+     "why": "The companies building AI computing capacity fell while bitcoin was flat, and most power names closed down too, $NVT, held, among them. The cause: the Fed minutes, and UBS target cuts that cited borrowing costs. My inference: the market sold AI builders that need a lot of capital and bought security companies that need little, on the same rate story. Cuts the other way: volume was thin, and $NRG signed a large power deal for a Texas gas plant today, so the issue is financing, not demand for power.",
+     "ask": [
+      "How much of nVent's data center backlog is paid for by these builders?",
+      "Which of them must refinance in the first half of 2027?"
+     ]
+    }
+   ],
+   "passed": "$NWCL, up hard, a thin nuclear SPAC with no news. $USAR, down as the rare earth trade unwinds. $IONQ, up on joining an index. Still on the list: $MU, held, down for an eighth day with a weak close."
+  },
+  {
+   "at": "2026-12-30T16:40:00-06:00",
+   "kind": "line",
+   "source": "Close strength",
+   "text": "No name on the list met the bar for a strong or weak close."
+  },
+  {
+   "at": "2026-12-30T16:30:00-06:00",
+   "kind": "line",
+   "source": "Trend scan",
+   "text": "Flagged for a closer look: $NWCL, $RGC, $FOIL, $BB and $USAR."
+  },
   {
    "at": "2026-12-30T12:00:00-06:00",
    "kind": "line",
@@ -692,36 +729,6 @@
    "kind": "line",
    "source": "Full report",
    "text": "Smith & Wesson finished. Momentum, not investment."
-  },
-  {
-   "at": "2026-12-16T16:55:00-06:00",
-   "kind": "heyboss",
-   "title": "3 things worth your attention today",
-   "market": "A gap-and-hold day for chips, not a fade. Airlines and defense stayed weak.",
-   "items": [
-    {
-     "head": "$MU and $RMBS, up, held",
-     "why": "Semiconductors gapped up and held on word of wider chip exports to China and a large Apple memory deal. Cuts the other way: Micron reports tomorrow, after a big run.",
-     "ask": [
-      "What does the report need to hold a run like this?"
-     ]
-    },
-    {
-     "head": "$RKLB, down, held",
-     "why": "Regulators cleared the Iridium deal, which means new shares for Iridium's holders. Down hard at midday, then recovered half.",
-     "ask": [
-      "Does the selling end once the new shares are issued?"
-     ]
-    },
-    {
-     "head": "$MITK, down, held",
-     "why": "The weakest close on the list. No news today; this is last week's report still digesting. My inference.",
-     "ask": [
-      "Is software growth enough to re-rate it?"
-     ]
-    }
-   ],
-   "passed": "$FLNC, up a fourth day, no named catalyst. $ALKS and $XENE, biotech, outside your world."
   }
  ],
  "reports": [
