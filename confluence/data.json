@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29T17:13:06-06:00",
- "heldAsOf": "2026-12-25",
+ "updated": "2026-12-30T09:13:34-06:00",
+ "heldAsOf": "2026-12-30",
  "names": [
   {
    "ticker": "MU",
@@ -43,8 +43,7 @@
    "name": "Adtran",
    "status": "held",
    "date": "2026-12-23",
-   "verdict": "Early, not yet",
-   "report": "adtn-2026-12-23"
+   "verdict": "Early, not yet"
   },
   {
    "ticker": "ALNT",
@@ -192,6 +191,19 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-30T09:00:00-06:00",
+   "kind": "line",
+   "source": "Opening read",
+   "text": "Groups opened mixed. Leading the market: Cybersecurity, Software and Airlines. Trailing it: Retail, Regional Banks, and Oil and Gas E&P."
+  },
+  {
+   "at": "2026-12-30T01:58:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Hinge Health finished. Momentum, not investment.",
+   "report": "hnge-2026-12-30"
+  },
   {
    "at": "2026-12-29T16:55:00-06:00",
    "kind": "heyboss",
@@ -471,8 +483,7 @@
    "at": "2026-12-23T13:04:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Adtran finished. Early, not yet.",
-   "report": "adtn-2026-12-23"
+   "text": "Adtran finished. Early, not yet."
   },
   {
    "at": "2026-12-23T12:00:00-06:00",
@@ -708,6 +719,45 @@
   }
  ],
  "reports": [
+  {
+   "id": "hnge-2026-12-30",
+   "ticker": "HNGE",
+   "name": "Hinge Health",
+   "date": "2026-12-30",
+   "verdict": "Momentum, not investment",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Late markup",
+     "sign": 1
+    },
+    {
+     "lens": "Chart",
+     "state": "Bullish",
+     "sign": 1
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Tailwind",
+     "sign": 1
+    }
+   ],
+   "bull": "Sales are growing fast with widening margins, most of the people it could cover are not yet signed up, and the stock has broken out of a six-week range to a new high.",
+   "bear": "The price needs far more profit by 2030 than analysts expect, the breakout rests on one heavy day that fell on an options expiry, and insiders have only sold this year.",
+   "split": "Chart and theme against value. The business evidence is real, but even the company's own long-term margin target does not produce the profit the price needs. The tape agrees on direction and doubts the quality of the breakout.",
+   "settles": "The February 9 report: the first 2027 revenue guide, how many covered lives are under contract, and whether billings keep growing at close to the current pace.",
+   "confirm": {
+    "bull": 133.97,
+    "bear": 117.69,
+    "volume": true
+   }
+  },
   {
    "id": "uti-2026-12-29",
    "ticker": "UTI",
@@ -1059,45 +1109,6 @@
    "confirm": {
     "bull": 86.81,
     "bear": 75.89,
-    "volume": true
-   }
-  },
-  {
-   "id": "adtn-2026-12-23",
-   "ticker": "ADTN",
-   "name": "Adtran Holdings",
-   "date": "2026-12-23",
-   "verdict": "Early, not yet",
-   "confidence": "Low",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Accumulating",
-     "sign": 1
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Headwind",
-     "sign": -1
-    }
-   ],
-   "bull": "Heavy buying showed up at the November low, the chief executive and finance chief bought shares in the open market, and optical demand from cloud customers is growing.",
-   "bear": "Trailing operating profit is about zero, debt and a minority stake in its German unit rank ahead of common shareholders, and parts shortages are expected to last through 2027.",
-   "split": "Tape against Value. The tape says informed buyers absorbed the November panic. Value says the price already needs more than management's own margin target.",
-   "settles": "The February 24 report: operating margin against guidance, cash flow and borrowing. The solvency screen flagged, which caps confidence at low.",
-   "confirm": {
-    "bull": 7.98,
-    "bear": 5.99,
     "volume": true
    }
   }
