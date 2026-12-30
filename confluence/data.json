@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:13:34-06:00",
+ "updated": "2026-12-30T12:12:44-06:00",
  "heldAsOf": "2026-12-30",
  "names": [
   {
@@ -191,6 +191,12 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-30T12:00:00-06:00",
+   "kind": "line",
+   "source": "Midday themes",
+   "text": "Cybersecurity beat the market as a group. Power Infrastructure trailed the market as a group."
+  },
   {
    "at": "2026-12-30T09:00:00-06:00",
    "kind": "line",
