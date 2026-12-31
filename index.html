@@ -60,8 +60,18 @@ i.l1 { background: #0e4429 !important; } i.l2 { background: #006d32 !important; 
 #c-key { display: flex; align-items: center; gap: 4px; color: var(--dim); font-size: 14px; }
 #c-key[hidden] { display: none; }
 #c-key i { width: 11px; height: 11px; }
-.pair { display: flex; gap: clamp(28px, 6vw, 48px); border-bottom: 1px solid var(--line); }
-.pair li { border: 0; }
+/* Money's second row: the log is on this page, the other two lead to their own. */
+.pair { display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 5vw, 48px); border: 0; }
+.pair li { padding: 0; border: 0; font-size: clamp(16px, 4.4vw, 22px); }
+.pair a { margin: 0; padding: 10px 0; border-bottom: 2px solid transparent; color: var(--dim); transition: color .2s; }
+.pair a:hover { color: #fff; text-decoration: none; }
+.pair [aria-current] { color: #fff; border-color: #fff; }
+.log { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 16px; line-height: 1.4; text-align: left; }
+.log th, .log td { padding: 0 24px 24px 0; font-weight: 400; vertical-align: baseline; text-wrap: balance; }
+.log :is(th, td):last-child { padding-right: 0; }
+.log thead th, .log td:nth-child(1), .log td:nth-child(3) { color: var(--dim); }
+.log th[scope=row] { font-size: 18px; white-space: nowrap; }
+.log .major :is(td:first-child, th) { color: #fff; font-size: 20px; font-weight: 500; }
 @view-transition { navigation: auto; }
 /* The incoming page is uncovered by a soft edge travelling right to left. The old page is covered just ahead of it, so their text never mixes. */
 ::view-transition-old(root) { mix-blend-mode: normal; mask: linear-gradient(90deg, #000 40%, transparent 50%) 0 0 / 250% 100% no-repeat; animation: wipe .95s cubic-bezier(.6, 0, .2, 1) both; }
@@ -69,7 +79,15 @@ i.l1 { background: #0e4429 !important; } i.l2 { background: #006d32 !important; 
 @keyframes wipe { from { mask-position: 0 0; } to { mask-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 @media (max-width: 560px) { .clock { grid-template-columns: repeat(3, 1fr); } .lists, .tools, li .game { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { section { animation: none; } nav button { transition: none; } }
+/* On a phone each version stacks: number and milestone, then resources, then outcome. */
+@media (max-width: 700px) {
+  .log, .log tbody { display: block; }
+  .log thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .log tr { display: grid; grid-template-columns: 48px minmax(0, 1fr); row-gap: 2px; align-items: baseline; margin-bottom: 28px; }
+  .log th, .log td { padding: 0; }
+  .log td:nth-child(n+3) { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { section { animation: none; } nav button, .pair a { transition: none; } }
 </style>
 </head>
 <body>
@@ -108,9 +126,24 @@ i.l1 { background: #0e4429 !important; } i.l2 { background: #006d32 !important; 
 <section id="money" aria-labelledby="b-money" hidden>
 <p class="about">I'm a thematic swing trader. Research is my own. Confluence is my three-gate system: each equity is tested on its daily chart setup, valuation and theme. Workflow runs on FMP data, Claude subscriptions and local agents on a Mac mini.</p>
 <ul class="pair">
-<li><a href="/confluence/">Confluence V2</a></li>
+<li><a href="#money" aria-current="true">Build log</a></li>
+<li><a href="/confluence/">Confluence v3.3</a></li>
 <li><a href="/how-it-works/">How it works</a></li>
 </ul>
+<table class="log" aria-label="Build log, newest version first">
+<thead><tr><th scope="col">Version</th><th scope="col">Milestone</th><th scope="col">Resources</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+<tr><td>3.3</td><th scope="row">Batch runs</th><td>Claude scheduled tasks</td><td>A whole list researched from one command.</td></tr>
+<tr><td>3.2</td><th scope="row">Nightly audit</th><td>Claude scheduled tasks</td><td>Past calls scored every night, hands off.</td></tr>
+<tr><td>3.1</td><th scope="row">Telegram commands</th><td>Telegram</td><td>Reply to an alert and the research runs.</td></tr>
+<tr class="major"><td>3.0</td><th scope="row">Agents on a schedule</th><td>Mac mini, Claude Code</td><td>Daily scans and one briefing, while I'm at work.</td></tr>
+<tr><td>2.2</td><th scope="row">Four more methods</th><td>Claude skills</td><td>Margin of safety, red flags, stage and company story.</td></tr>
+<tr><td>2.1</td><th scope="row">Audit and record</th><td>FMP data, Google Drive</td><td>250+ reports filed. Each one scored after the fact.</td></tr>
+<tr class="major"><td>2.0</td><th scope="row">One book, one skill</th><td>Claude skills, Python</td><td>A full four-lens report from one command.</td></tr>
+<tr><td>1.1</td><th scope="row">Rebuilt for honesty</th><td>Claude</td><td>Bull and bear on every call. Every number sourced.</td></tr>
+<tr class="major"><td>1.0</td><th scope="row">One master prompt</th><td>Gemini</td><td>A 16-point stock report, saved by hand.</td></tr>
+</tbody>
+</table>
 </section>
 
 <section id="fun" aria-labelledby="b-fun" hidden>
