@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31T12:12:42-06:00",
- "heldAsOf": "2026-12-30",
+ "updated": "2026-12-31T16:19:39-06:00",
+ "heldAsOf": "2026-12-31",
  "names": [
   {
    "ticker": "MU",
@@ -43,13 +43,6 @@
    "status": "held",
    "date": "2026-12-23",
    "verdict": "Early, not yet"
-  },
-  {
-   "ticker": "ALNT",
-   "name": "Allient",
-   "status": "held",
-   "date": "2026-12-23",
-   "verdict": "Not yet"
   },
   {
    "ticker": "AKAM",
