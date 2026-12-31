@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:13:26-06:00",
+ "updated": "2026-12-31T12:12:42-06:00",
  "heldAsOf": "2026-12-30",
  "names": [
   {
@@ -188,6 +188,12 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-31T12:00:00-06:00",
+   "kind": "line",
+   "source": "Midday themes",
+   "text": "Power Infrastructure trailed the market as a group."
+  },
   {
    "at": "2026-12-31T09:00:00-06:00",
    "kind": "line",
@@ -496,12 +502,6 @@
    "at": "2026-12-23T23:36:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Amazon finished. Momentum, not investment."
-  },
-  {
-   "at": "2026-12-23T23:36:00-06:00",
-   "kind": "line",
-   "source": "Full report",
    "text": "Tesla finished. No confluence."
   },
   {
@@ -548,12 +548,6 @@
    "kind": "line",
    "source": "Trend scan",
    "text": "Flagged for a closer look: $TOP, $ANT, $UUUU, $CRWV and $WULF."
-  },
-  {
-   "at": "2026-12-23T13:05:00-06:00",
-   "kind": "line",
-   "source": "Full report",
-   "text": "Mitek Systems finished. Early, not yet."
   },
   {
    "at": "2026-12-23T13:05:00-06:00",
