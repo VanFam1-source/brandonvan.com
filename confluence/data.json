@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:19:39-06:00",
+ "updated": "2026-12-31T17:13:07-06:00",
  "heldAsOf": "2026-12-31",
  "names": [
   {
@@ -181,6 +181,51 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-31T16:55:00-06:00",
+   "kind": "heyboss",
+   "title": "3 things worth your attention today",
+   "market": "A four-day slide into year end, with oil up sharply on fears of a strike on Iran. More than half the groups beat the market but only a few rose. Gold miners and metals led; airlines and defense trailed. The morning's copper and energy leaders held, while tech and industrials got worse.",
+   "items": [
+    {
+     "head": "$FCX, up, with $TGB and $IE, not held",
+     "why": "A tariff on refined copper imports starts tomorrow and steps up in 2028. Freeport supplies most of the refined copper made in the US. It gapped up on heavy volume, and the group held its gap all day. Cuts the other way: the premium for US copper is still small today, Wells Fargo cut its Freeport target in mid December, and the other two are small companies riding the headline.",
+     "ask": [
+      "How wide must the US premium get to justify this?",
+      "Does Freeport hold the gap?"
+     ]
+    },
+    {
+     "head": "$NVT, down, held, with $BDC",
+     "why": "Power infrastructure was the weakest theme. nVent fell for a fourth straight day and closed near its low on light volume. No company news found. My inference: the copper tariff is a cost shock for makers of electrical equipment and wire, and industrials led the market lower as long-term rates stayed high.",
+     "ask": [
+      "Does the power theme bounce once copper settles?",
+      "How much of its copper cost does nVent pass through?"
+     ]
+    },
+    {
+     "head": "$ANT, down",
+     "why": "Disclosure: Anthropic makes Claude, which writes these notes. The stock opened at its high and sold off all day on light volume, after a report that the Claude desktop app sent chat titles to a fraud prevention vendor. A dispute with SpaceX over model distillation also made headlines. The larger unknown is a big block of shares coming off lockup on January 5. Cuts the other way: buying tied to joining the Nasdaq index, and Jefferies and Citi are still bullish.",
+     "ask": [
+      "How much of the January 5 lockup is already priced in?",
+      "Is there any reaction from business customers to the privacy report?"
+     ]
+    }
+   ],
+   "passed": "$IONQ, down on heavy volume tied to joining an index. $MITK, held, down near its low with no news."
+  },
+  {
+   "at": "2026-12-31T16:40:00-06:00",
+   "kind": "line",
+   "source": "Close strength",
+   "text": "Strong closes: $AVPT and $CXDO."
+  },
+  {
+   "at": "2026-12-31T16:30:00-06:00",
+   "kind": "line",
+   "source": "Trend scan",
+   "text": "Flagged for a closer look: $TGB, $IMC, $FOIL, $FCX and $ANT."
+  },
   {
    "at": "2026-12-31T12:00:00-06:00",
    "kind": "line",
@@ -719,36 +764,6 @@
     }
    ],
    "passed": "$ANT, index-entry buying. $TLN, strong close, no news."
-  },
-  {
-   "at": "2026-12-17T16:56:00-06:00",
-   "kind": "heyboss",
-   "title": "3 things worth your attention today",
-   "market": "A broad melt-up led by semiconductors, extended all day. Software and defense were green but lagged.",
-   "items": [
-    {
-     "head": "$MU, up, held",
-     "why": "Ran into earnings, then beat and guided higher after the close, with high-bandwidth memory sold out for 2027. It slipped after hours. Selling the news is my inference.",
-     "ask": [
-      "Does the sold-out year lift estimates, or was it priced?"
-     ]
-    },
-    {
-     "head": "$WOLF, up",
-     "why": "Micron is putting money into a collaboration: equity, cleanroom leases and land for a packaging plant. Cuts the other way: the stock now sits above Micron's entry price, and the lease income starts in 2028.",
-     "ask": [
-      "Is silicon carbide for packaging a real volume product?"
-     ]
-    },
-    {
-     "head": "$RKLB, up, held",
-     "why": "The Iridium acquisition closed today. On a day this strong the move is close to the market's own; relief rather than a re-rating is my inference.",
-     "ask": [
-      "What do share count and leverage look like after the close?"
-     ]
-    }
-   ],
-   "passed": "$NVDA, market-wide and known. $BDC and $MITK, held, lagged on a melt-up day."
   }
  ],
  "reports": [
