@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:12:52-06:00",
+ "updated": "2026-12-31T09:13:26-06:00",
  "heldAsOf": "2026-12-30",
  "names": [
   {
@@ -21,8 +21,7 @@
    "name": "Mitek Systems",
    "status": "held",
    "date": "2026-12-23",
-   "verdict": "Early, not yet",
-   "report": "mitk-2026-12-23"
+   "verdict": "Early, not yet"
   },
   {
    "ticker": "BDC",
@@ -50,8 +49,7 @@
    "name": "Allient",
    "status": "held",
    "date": "2026-12-23",
-   "verdict": "Not yet",
-   "report": "alnt-2026-12-23"
+   "verdict": "Not yet"
   },
   {
    "ticker": "AKAM",
@@ -98,16 +96,14 @@
    "name": "SpaceX",
    "status": "held",
    "date": "2026-12-23",
-   "verdict": "Momentum, not investment",
-   "report": "spcx-2026-12-23"
+   "verdict": "Momentum, not investment"
   },
   {
    "ticker": "AMZN",
    "name": "Amazon",
    "status": "held",
    "date": "2026-12-23",
-   "verdict": "Momentum, not investment",
-   "report": "amzn-2026-12-23"
+   "verdict": "Momentum, not investment"
   },
   {
    "ticker": "STM",
@@ -179,8 +175,9 @@
    "ticker": "CXT",
    "name": "Crane NXT",
    "status": "watching",
-   "date": "2026-11-30",
-   "verdict": "Early, not yet"
+   "date": "2026-12-31",
+   "verdict": "Early, not yet",
+   "report": "cxt-2026-12-31"
   },
   {
    "ticker": "AVGO",
@@ -191,6 +188,54 @@
   }
  ],
  "feed": [
+  {
+   "at": "2026-12-31T09:00:00-06:00",
+   "kind": "line",
+   "source": "Opening read",
+   "text": "Most groups opened lower. Leading the market: Gold Miners, Metals and Mining, and China Internet. Trailing it: Airlines, Homebuilders, and Aerospace and Defense."
+  },
+  {
+   "at": "2026-12-31T00:44:37-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "ESCO Technologies finished. Early, not yet.",
+   "report": "ese-2026-12-31"
+  },
+  {
+   "at": "2026-12-31T00:44:07-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "American Superconductor finished. Early, not yet.",
+   "report": "amsc-2026-12-31"
+  },
+  {
+   "at": "2026-12-31T00:42:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Crane NXT finished. Early, not yet.",
+   "report": "cxt-2026-12-31"
+  },
+  {
+   "at": "2026-12-31T00:41:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Elastic finished. Early, not yet.",
+   "report": "estc-2026-12-31"
+  },
+  {
+   "at": "2026-12-30T21:14:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Del Monte finished. Early, not yet.",
+   "report": "dmc-2026-12-30"
+  },
+  {
+   "at": "2026-12-30T20:40:00-06:00",
+   "kind": "line",
+   "source": "Full report",
+   "text": "Cypherpunk Technologies finished. Momentum, not investment.",
+   "report": "cyph-2026-12-30"
+  },
   {
    "at": "2026-12-30T16:56:00-06:00",
    "kind": "heyboss",
@@ -427,8 +472,7 @@
    "at": "2026-12-24T14:06:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Shift4 Payments finished. Early, value-trap risk.",
-   "report": "four-2026-12-24"
+   "text": "Shift4 Payments finished. Early, value-trap risk."
   },
   {
    "at": "2026-12-24T12:00:00-06:00",
@@ -446,22 +490,19 @@
    "at": "2026-12-23T23:37:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "SpaceX finished. Momentum, not investment.",
-   "report": "spcx-2026-12-23"
+   "text": "SpaceX finished. Momentum, not investment."
   },
   {
    "at": "2026-12-23T23:36:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Amazon finished. Momentum, not investment.",
-   "report": "amzn-2026-12-23"
+   "text": "Amazon finished. Momentum, not investment."
   },
   {
    "at": "2026-12-23T23:36:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Tesla finished. No confluence.",
-   "report": "tsla-2026-12-23"
+   "text": "Tesla finished. No confluence."
   },
   {
    "at": "2026-12-23T16:58:00-06:00",
@@ -512,15 +553,13 @@
    "at": "2026-12-23T13:05:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Mitek Systems finished. Early, not yet.",
-   "report": "mitk-2026-12-23"
+   "text": "Mitek Systems finished. Early, not yet."
   },
   {
    "at": "2026-12-23T13:05:00-06:00",
    "kind": "line",
    "source": "Full report",
-   "text": "Allient finished. Not yet.",
-   "report": "alnt-2026-12-23"
+   "text": "Allient finished. Not yet."
   },
   {
    "at": "2026-12-23T13:04:00-06:00",
@@ -723,15 +762,243 @@
     }
    ],
    "passed": "$NVDA, market-wide and known. $BDC and $MITK, held, lagged on a melt-up day."
-  },
-  {
-   "at": "2026-12-16T19:37:00-06:00",
-   "kind": "line",
-   "source": "Full report",
-   "text": "Smith & Wesson finished. Momentum, not investment."
   }
  ],
  "reports": [
+  {
+   "id": "ese-2026-12-31",
+   "ticker": "ESE",
+   "name": "ESCO Technologies",
+   "date": "2026-12-31",
+   "verdict": "Early, not yet",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Unconfirmed",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Neutral",
+     "sign": 0
+    }
+   ],
+   "bull": "The order backlog is a record, guidance came in above what analysts expected, and heavy trading near the lows looks like early buying.",
+   "bear": "The stock is still in a long decline, the Megger purchase looks set to earn less than its cost of capital at first, and a large block of shares given to the seller can start trading around April.",
+   "split": "Value against theme. The business is doing what it said it would, but the price already asks for far more growth than the company has guided to.",
+   "settles": "The February 4 report, the first quarter that includes Megger: actual debt, share count and margins for the combined company.",
+   "confirm": {
+    "bull": 230.98,
+    "bear": 208.27,
+    "volume": true
+   }
+  },
+  {
+   "id": "amsc-2026-12-31",
+   "ticker": "AMSC",
+   "name": "American Superconductor",
+   "date": "2026-12-31",
+   "verdict": "Early, not yet",
+   "confidence": "Low",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Unconfirmed",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Neutral",
+     "sign": 0
+    }
+   ],
+   "bull": "Orders and backlog are growing quickly, the transformer business it bought is already delivering in North America, and selling has faded near the yearly low.",
+   "bear": "Gross margin has slipped for more than a year, last year's profit came mostly from a one-time tax benefit, and the stock has fallen the day after each of its last four reports.",
+   "split": "Theme against value. Demand is as strong as it has ever been, but the growth has come with lower margins and more shares, and returns on capital are still low.",
+   "settles": "The February 3 report: whether gross margin starts to recover, and whether costs grow slower than sales.",
+   "confirm": {
+    "bull": 27.92,
+    "bear": 22.79,
+    "volume": true
+   }
+  },
+  {
+   "id": "cxt-2026-12-31",
+   "ticker": "CXT",
+   "name": "Crane NXT",
+   "date": "2026-12-31",
+   "verdict": "Early, not yet",
+   "confidence": "Low",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "No signal",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Neutral",
+     "sign": 0
+    }
+   ],
+   "bull": "The banknote and security business has a deep backlog, long government contracts and orders reaching into 2028, and the company generates plenty of cash.",
+   "bear": "More than half of adjusted earnings comes from add-backs, payments hardware is shrinking, and debt from acquisitions leaves a standard solvency screen reading weak.",
+   "split": "Value against itself. The price looks fair only on the company's own adjusted profit, and stretched on reported profit. Chart and tape do not break the tie.",
+   "settles": "The February 10 report: whether one-time charges shrink, whether debt comes down to target, and what the company guides for 2027.",
+   "confirm": {
+    "bull": 58.64,
+    "bear": 48.9,
+    "volume": true
+   }
+  },
+  {
+   "id": "estc-2026-12-31",
+   "ticker": "ESTC",
+   "name": "Elastic",
+   "date": "2026-12-31",
+   "verdict": "Early, not yet",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Unconfirmed",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Mixed",
+     "sign": 0
+    },
+    {
+     "lens": "Theme",
+     "state": "Neutral",
+     "sign": 0
+    }
+   ],
+   "bull": "Bookings are growing faster than revenue, the company just posted an operating profit, and on cash flow the price asks for only modest growth.",
+   "bear": "Stock pay uses up most of the free cash flow, the two co-founders sold heavily this quarter, and the year depends on growth picking up again in the final quarter.",
+   "split": "The split is inside the value lens. On cash flow the price asks for little. Count stock pay as a cost and it asks for a lot.",
+   "settles": "The February 25 report: the guide for the final quarter, whether operating profit holds, and whether the share count stays flat. A product webinar on January 7 comes first.",
+   "confirm": {
+    "bull": 86.02,
+    "bear": 72.5,
+    "volume": true
+   }
+  },
+  {
+   "id": "dmc-2026-12-30",
+   "ticker": "DMC",
+   "name": "Del Monte",
+   "date": "2026-12-30",
+   "verdict": "Early, not yet",
+   "confidence": "Medium",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Unconfirmed",
+     "sign": 0
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Demanding",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Headwind",
+     "sign": -1
+    }
+   ],
+   "bull": "Sellers look absorbed at a floor that has held for six weeks, the stock trades below book value, and the packaged food business it bought earns better margins than fresh fruit or bananas.",
+   "bear": "Sales outside the acquisition are shrinking, cash flow has turned negative, and the next report carries charges for closing banana farms.",
+   "split": "Tape against chart. The tape says the selling is mostly done; the chart says nothing has confirmed inside a longer decline. Value needs better returns on capital, not just growth.",
+   "settles": "The February 17 report, the first under a new CEO: packaged food margins, cash flow and the outlook for 2027.",
+   "confirm": {
+    "bull": 27.0,
+    "bear": 24.22,
+    "volume": false
+   }
+  },
+  {
+   "id": "cyph-2026-12-30",
+   "ticker": "CYPH",
+   "name": "Cypherpunk Technologies",
+   "date": "2026-12-30",
+   "verdict": "Momentum, not investment",
+   "confidence": "Low",
+   "lenses": [
+    {
+     "lens": "Tape",
+     "state": "Early markup",
+     "sign": 1
+    },
+    {
+     "lens": "Chart",
+     "state": "Rangebound",
+     "sign": 0
+    },
+    {
+     "lens": "Value",
+     "state": "Stretched",
+     "sign": -1
+    },
+    {
+     "lens": "Theme",
+     "state": "Mixed",
+     "sign": 0
+    }
+   ],
+   "bull": "The rebound came on rising volume, and Zcash, the cryptocurrency the company holds and mines, has recovered sharply since a network upgrade.",
+   "bear": "Counting warrants that cost almost nothing to exercise, there are far more shares than the headline number shows, and on that count the stock trades above the value of its coins and cash. The company can keep selling new shares.",
+   "split": "Tape against value. The buying is real, but buyers are paying for a much higher Zcash price than today's.",
+   "settles": "The annual report, expected in mid March, with an updated share count, and whether Zcash holds its rebound.",
+   "confirm": {
+    "bull": 22.69,
+    "bear": 14.27,
+    "volume": false
+   }
+  },
   {
    "id": "hnge-2026-12-30",
    "ticker": "HNGE",
@@ -885,243 +1152,6 @@
    "confirm": {
     "bull": 58.93,
     "bear": 49.71,
-    "volume": true
-   }
-  },
-  {
-   "id": "four-2026-12-24",
-   "ticker": "FOUR",
-   "name": "Shift4 Payments",
-   "date": "2026-12-24",
-   "verdict": "Early, value-trap risk",
-   "confidence": "Low",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "No signal",
-     "sign": 0
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Headwind",
-     "sign": -1
-    }
-   ],
-   "bull": "Free cash flow is strong for the size of the company, it has been buying back a lot of its own stock, and the underlying business earns well above its cost of capital before acquisitions are counted.",
-   "bear": "Counting what it paid for acquisitions, returns sit below the cost of capital. Debt is heavy, and management just lowered this year's guide and pointed to slower growth in 2027.",
-   "split": "Reported profit against cash. The two views differ on whether the cost of past acquisitions is a real expense. It is if the company keeps buying growth, and it is not if growth turns organic.",
-   "settles": "The February 25 report: the formal 2027 growth guide, free cash flow, debt levels, and whether another large deal appears. The financial statement screen flagged, which caps confidence at low.",
-   "confirm": {
-    "bull": 46.48,
-    "bear": 36.81,
-    "volume": true
-   }
-  },
-  {
-   "id": "spcx-2026-12-23",
-   "ticker": "SPCX",
-   "name": "Space Exploration Technologies",
-   "date": "2026-12-23",
-   "verdict": "Momentum, not investment",
-   "confidence": "Low",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "No signal",
-     "sign": 0
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "Revenue is growing at a rate with few precedents, the December share unlock was absorbed on rising volume, and Starship just completed its first full recovery.",
-   "bear": "Spending runs far ahead of cash coming in, new debt is expensive, and the largest computing customers are reported to be able to leave on short notice.",
-   "split": "Theme sees contracted growth arriving on schedule. Value sees that same growth as the only thing holding up the price. The chart sits just under the level where it would have to pick a side.",
-   "settles": "The January 19 report: fourth-quarter revenue, whether the first-quarter guide holds, and the first 2027 spending and funding numbers. The value model could not run on so short a public record, which helps cap confidence at low.",
-   "confirm": {
-    "bull": 156.97,
-    "bear": 141.52,
-    "volume": false
-   }
-  },
-  {
-   "id": "amzn-2026-12-23",
-   "ticker": "AMZN",
-   "name": "Amazon.com",
-   "date": "2026-12-23",
-   "verdict": "Momentum, not investment",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Early markup",
-     "sign": 1
-    },
-    {
-     "lens": "Chart",
-     "state": "Bullish",
-     "sign": 1
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "AWS grew 39.3% last quarter, its sixth speedup in a row, and the stock just pushed out of a base that took four months to build.",
-   "bear": "Free cash flow has turned negative as spending climbs, management plans to spend meaningfully more in 2027, and the breakout came on light holiday volume.",
-   "split": "Value against everything else. Chart, tape and theme lean constructive, while the model says the price needs more than management's own targets would deliver.",
-   "settles": "The February 4 report: operating income against guidance, whether AWS holds its pace, and the 2027 spending number.",
-   "facts": [
-    "39.3%"
-   ],
-   "confirm": {
-    "bull": 275.66,
-    "bear": 245.56,
-    "volume": true
-   }
-  },
-  {
-   "id": "tsla-2026-12-23",
-   "ticker": "TSLA",
-   "name": "Tesla",
-   "date": "2026-12-23",
-   "verdict": "No confluence",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "No signal",
-     "sign": 0
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Neutral",
-     "sign": 0
-    }
-   ],
-   "bull": "Buyers have defended the recent lows on heavy volume, European Union member states backed supervised self-driving in December, and robotaxi service has reached six cities.",
-   "bear": "Returns on capital are below the cost of it, operating margins are thin, spending is set to climb, and a federal safety audit of the Cybercab is still open.",
-   "split": "Value against the market. The model cannot reach the price from the business Tesla reports today. The rest is a bet on robotaxis and Optimus, which have no reported revenue yet.",
-   "settles": "Fourth-quarter deliveries in early January, then the January 27 report: 2027 spending, and any first figure for robotaxi revenue or cost per mile.",
-   "confirm": {
-    "bull": 410.09,
-    "bear": 343.6,
-    "volume": true
-   }
-  },
-  {
-   "id": "mitk-2026-12-23",
-   "ticker": "MITK",
-   "name": "Mitek Systems",
-   "date": "2026-12-23",
-   "verdict": "Early, not yet",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "No signal",
-     "sign": 0
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Neutral",
-     "sign": 0
-    }
-   ],
-   "bull": "Free cash flow is strong, the debt is paid off, and the fraud and identity subscriptions are guided to keep growing at a healthy pace.",
-   "bear": "Management guided to slower growth and thinner margins next year, check verification is in long-term decline, and volume has favored the down days.",
-   "split": "Value against cash. Every scenario the value model builds lands below the price, while cash flow and analysts see more. The question is whether last year's returns are a base or a peak.",
-   "settles": "The February 4 report, for operating income and free cash flow in an investment year. Then subscription growth against last year's one-time surge in age checks.",
-   "confirm": {
-    "bull": 19.85,
-    "bear": 15.03,
-    "volume": true
-   }
-  },
-  {
-   "id": "alnt-2026-12-23",
-   "ticker": "ALNT",
-   "name": "Allient",
-   "date": "2026-12-23",
-   "verdict": "Not yet",
-   "confidence": "Medium",
-   "lenses": [
-    {
-     "lens": "Tape",
-     "state": "Markdown",
-     "sign": -1
-    },
-    {
-     "lens": "Chart",
-     "state": "Rangebound",
-     "sign": 0
-    },
-    {
-     "lens": "Value",
-     "state": "Stretched",
-     "sign": -1
-    },
-    {
-     "lens": "Theme",
-     "state": "Tailwind",
-     "sign": 1
-    }
-   ],
-   "bull": "The best quarter in the company's history: orders far ahead of shipments, a growing backlog, and rising demand from data centers and defense.",
-   "bear": "Management put the margin jump mostly down to product mix, cash flow went the wrong way, and the price needs years of very fast profit growth.",
-   "split": "The business is at records while sellers still meet each rally. Either the market expects orders and margins to cool, or it marked down a good company along with the AI names.",
-   "settles": "The fourth-quarter report, expected around March 4 and not yet confirmed: operating margin, orders against shipments, and cash from operations.",
-   "confirm": {
-    "bull": 86.81,
-    "bear": 75.89,
     "volume": true
    }
   }
