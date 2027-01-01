@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31T17:13:07-06:00",
- "heldAsOf": "2026-12-31",
+ "updated": "2027-01-01T17:12:44-06:00",
+ "heldAsOf": "2027-01-01",
  "names": [
   {
    "ticker": "MU",
@@ -181,6 +181,12 @@
   }
  ],
  "feed": [
+  {
+   "at": "2027-01-01T17:06:00-06:00",
+   "kind": "line",
+   "source": "Congress",
+   "text": "A nearly empty holiday week, with two members filing one trade each. Over the past month $ETN and $NVDA had the most members selling, though $ETN also had several buying, as did $ALB."
+  },
   {
    "at": "2026-12-31T16:55:00-06:00",
    "kind": "heyboss",
@@ -727,43 +733,6 @@
    "kind": "line",
    "source": "Full report",
    "text": "Qualcomm finished. Early, not yet."
-  },
-  {
-   "at": "2026-12-18T17:07:00-06:00",
-   "kind": "line",
-   "source": "Congress",
-   "text": "One filer made most of the week's disclosed trades. $NVDA had the most members selling over the past month."
-  },
-  {
-   "at": "2026-12-18T16:56:00-06:00",
-   "kind": "heyboss",
-   "title": "3 things worth your attention today",
-   "market": "Near the high on heavy options-expiry volume. Cybersecurity led from the open; semiconductors and biotech were the only groups red at noon.",
-   "items": [
-    {
-     "head": "$MU, down, held",
-     "why": "Gapped down on last night's report, then recovered to close near the high of its range. Record revenue and a higher guide, but growth is slowing and margins are levelling off. Rambus finished up, so this reads as a Micron reset, not a break in memory.",
-     "ask": [
-      "Does the guide imply a peak in memory prices, or product mix?"
-     ]
-    },
-    {
-     "head": "Cybersecurity, up",
-     "why": "Every name the system scans in the group was up at noon, after a broker restarted coverage with buy ratings. Cuts the other way: a broker note is a thin catalyst for a group already up this much.",
-     "ask": [
-      "Which of the ten names overlap the watch list?",
-      "Is Rapid7's volume short covering or accumulation?"
-     ]
-    },
-    {
-     "head": "$RKLB, up, held",
-     "why": "Drove higher all day after announcing the first launch under its record Space Force contract. Volume was lighter than the other strong closes.",
-     "ask": [
-      "Does Iridium's cash flow change how Neutron is funded?"
-     ]
-    }
-   ],
-   "passed": "$ANT, index-entry buying. $TLN, strong close, no news."
   }
  ],
  "reports": [
